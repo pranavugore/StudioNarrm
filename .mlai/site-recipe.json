@@ -1,0 +1,128 @@
+{
+  "body": {
+    "format": "markdown"
+  },
+  "build": {
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "output_dir": "dist"
+  },
+  "edited": {},
+  "identity": {
+    "app_root": "",
+    "branch": "main",
+    "connection": "7b0f3392-080b-40fe-ac02-ddbd2886b0a7",
+    "generation": 1,
+    "repo": "pranavugore/StudioNarrm",
+    "repository": 1425348659
+  },
+  "kind": "site_recipe_v2",
+  "pinned": {},
+  "proof": {
+    "bounds": {
+      "added_bytes": 0,
+      "files_changed": 0,
+      "limits": {
+        "added_bytes": 60000,
+        "files": 15,
+        "modified_files": 5,
+        "removed_lines": 20
+      },
+      "new_external_origins": 0,
+      "success": true,
+      "violations": []
+    },
+    "build": {
+      "assembled": false,
+      "base_seconds": 13.27,
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "declared_ignored": [],
+      "framework": "astro",
+      "output_dir": "dist",
+      "sources": {
+        "command": "declaration",
+        "install": "lockfile:package-lock.json",
+        "output_dir": "declaration"
+      }
+    },
+    "builds_run": [
+      "proof-2"
+    ],
+    "candidate_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "check": "model_led_result_check",
+    "coverage": {
+      "detail_limit": 300,
+      "detailed": 13,
+      "hash_only": 33,
+      "masked_files": 0
+    },
+    "existing_files_modified": [],
+    "findings": [],
+    "kind": "setup_result_proof",
+    "listing_route": "/articles/",
+    "points": {
+      "article_renders": true,
+      "builds": true,
+      "existing_unchanged": true,
+      "listing_shows": true
+    },
+    "proof_id": "121c83b0a2a14ad5aeb426680a1446c4",
+    "reasons": [],
+    "recipe_sha256": "e46276e2cb88c82ee313021f3163913c539b8d829f5bb2f8b803c035cf5df621",
+    "route_counts": {
+      "html": 13,
+      "other": 33,
+      "total": 46
+    },
+    "shared_bundle_changed": [],
+    "stage": null,
+    "stop": null,
+    "success": true,
+    "test_articles": [
+      {
+        "article_prerendered": true,
+        "detail_status": 200,
+        "detail_url_path": "/articles/hpost-fpnmoz/",
+        "listing_links_entry": true,
+        "proof_id": "1a253e54d3a84a1b8aab3b731810e77a",
+        "sitemap_lists_entry": false,
+        "unknown_slug_marker_absent": true,
+        "unknown_slug_status": 404,
+        "unknown_url_path": "/articles/byolo-go9tqn/"
+      },
+      {
+        "article_prerendered": true,
+        "detail_status": 200,
+        "detail_url_path": "/articles/h441z-l22f47/",
+        "listing_links_entry": true,
+        "proof_id": "25b3cc197b734ad3a39aff4e3fc5aeb1",
+        "sitemap_lists_entry": false,
+        "unknown_slug_marker_absent": true,
+        "unknown_slug_status": 404,
+        "unknown_url_path": "/articles/p3u5c-uaqvzf/"
+      }
+    ],
+    "version": 1
+  },
+  "recipe_sha256": "220315ba1ec3f946e51658fc70a410f15dfb98051cf321af8f19e7045e5c8ebf",
+  "routes": {
+    "detail": "/articles/{slug}/",
+    "listing": "/articles/"
+  },
+  "schema_version": 2,
+  "source_sha": "2d2a32ce394c4db71ae52cb7b882aa105544525d",
+  "steps": [
+    {
+      "op": "write_file",
+      "path": "src/content/articles/{slug}.md",
+      "template": "---\ntitle: {{title|yaml_string}}\ndescription: {{description|yaml_string}}\ndate: {{date_iso|yaml_string}}\ndraft: false\n---\n\n{{body_markdown|raw}}\n"
+    }
+  ]
+}
