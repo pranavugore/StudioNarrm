@@ -17,3 +17,6 @@
 
 /robots.txt
   Content-Type: text/plain; charset=utf-8
+
+/gp-clinics/studio-naarm-gp-clinic-offer.pdf
+  Link: <https://studionaarm.com/gp-clinics/>; rel="canonical"
