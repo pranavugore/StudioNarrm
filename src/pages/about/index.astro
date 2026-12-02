@@ -27,6 +27,23 @@ const jsonld = [ld({
   mentions: [advisor],
   breadcrumb: breadcrumbs(origin, [["Home", "/"], ["About", "/about/"]]),
 })];
+// Founder and advisor shown as matching profile cards. Add `photo: "/people/<file>.jpg"` to show a photo instead of initials.
+const people = [
+  {
+    name: "Pranav Gore",
+    role: "Founder",
+    initials: "PG",
+    bio: "Pranav started as a developer in 2007 and grew into solution design and architecture on large transformation programmes in telecom, banking and non-profit work. He leads every Studio Naarm engagement, from first conversation to handover.",
+    linkedin: "https://www.linkedin.com/in/pranavugore",
+  },
+  {
+    name: "Mithun Gokarn",
+    role: "Technical Advisor",
+    initials: "MG",
+    bio: "Mithun is a senior full-stack engineer with two decades in software. He works on banking platforms today, and before that he was a technology lead and solutions architect on telecom systems in Australia and Europe. He advises Studio Naarm on architecture, integration, cloud infrastructure and implementation.",
+    linkedin: "https://www.linkedin.com/in/mithun-gokarn/",
+  },
+];
 ---
 <Base title={title} description={description} jsonld={jsonld} current="about">
 <main class="wrap-main">
@@ -35,6 +52,27 @@ const jsonld = [ld({
         <span class="eyebrow">About</span>
         <h1>About Studio Naarm</h1>
         <p class="lead">Studio Naarm is a Melbourne studio founded by Pranav Gore. Pranav started as a developer in 2007 and grew into solution design and architecture on large transformation programmes, working with stakeholders from many vendors and countries. The studio runs on the same habit: simple, elegant and efficient solutions to complex problems.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="people-h">
+      <div class="wrap">
+        <h2 id="people-h">Founder and advisor</h2>
+        <div class="people">
+          {people.map((p) => (
+            <article class="card profile">
+              {p.photo
+                ? <img class="profile-photo" src={p.photo} alt={`Photo of ${p.name}`} width="96" height="96" loading="lazy" />
+                : <span class="profile-photo profile-initials" aria-hidden="true">{p.initials}</span>}
+              <div>
+                <h3>{p.name}</h3>
+                <p class="profile-role">{p.role}</p>
+                <p>{p.bio}</p>
+                <p><a href={p.linkedin} rel="noopener" target="_blank">{p.name.split(" ")[0]} on LinkedIn</a></p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -69,17 +107,6 @@ const jsonld = [ld({
             <h3>Education</h3>
             <p>Bachelor of Engineering, Computer Science and Engineering, NMAM Institute of Technology (VTU), 2003 – 2007.</p>
           </div>
-        </div>
-      </div>
-    </section>
-    <section aria-labelledby="advisor-h">
-      <div class="wrap">
-        <h2 id="advisor-h">Advisor</h2>
-        <div class="card advisor">
-          <h3>Mithun Gokarn</h3>
-          <p class="advisor-role">Technical Advisor</p>
-          <p>Mithun is a senior full-stack engineer with two decades in software. He works on banking platforms today, and before that he was a technology lead and solutions architect on telecom systems in Australia and Europe. He advises Studio Naarm on architecture, integration, cloud infrastructure and implementation.</p>
-          <p><a href="https://www.linkedin.com/in/mithun-gokarn/" rel="noopener" target="_blank">Mithun on LinkedIn</a></p>
         </div>
       </div>
     </section>
