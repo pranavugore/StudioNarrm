@@ -35,6 +35,15 @@ const people = [
     initials: "PG",
     bio: "Pranav started as a developer in 2007 and grew into solution design and architecture on large transformation programmes in telecom, banking and non-profit work. He leads every Studio Naarm engagement, from first conversation to handover.",
     linkedin: "https://www.linkedin.com/in/pranavugore",
+    career: [
+      ["2025 – 2026", "Full Stack Volunteer, non-profit (APAC)", "Operational and analytics solutions: low-code apps, n8n automation, dashboards and AI-assisted development."],
+      ["2020 – 2025", "Solutions Engineer, banking", "Core banking modernisation, customer master and Open Banking integration, and small-business lending platforms at two major Australian banks."],
+      ["2016 – 2020", "Solution Architect and Technical Business Analyst, telecom", "Enterprise automation (RPA) transition, end-to-end delivery of fulfilment programmes, Release Train Engineer."],
+      ["2010 – 2016", "Senior Solution Designer and Product Specialist, telecom", "Order management and fulfilment architecture on Oracle OSM, UIM and AIA for carriers in Europe and Australia."],
+      ["2007 – 2010", "Developer and Senior Developer, telecom and retail", ".NET web services integrating order entry and pricing systems, and store management and reporting applications."],
+    ],
+    certifications: ["AWS Certified Solutions Architect – Associate", "SAFe Agile Scrum Master", "ITIL", "Machine Learning", "Neural Networks and Deep Learning"],
+    education: ["Bachelor of Engineering, Computer Science and Engineering"],
   },
   {
     name: "Mithun Gokarn",
@@ -42,6 +51,15 @@ const people = [
     initials: "MG",
     bio: "Mithun is a senior full-stack engineer with two decades in software. He works on banking platforms today, and before that he was a technology lead and solutions architect on telecom systems in Australia and Europe. He advises Studio Naarm on architecture, integration, cloud infrastructure and implementation.",
     linkedin: "https://www.linkedin.com/in/mithun-gokarn/",
+    career: [
+      ["2018 – now", "Senior Full Stack Engineer, banking", "Full-stack delivery on banking platforms: Java and Spring Boot or Go services, React front ends, messaging and cloud."],
+      ["2016 – 2017", "Technology Lead and Solutions Architect, software services", "Solution architecture and technical leadership for a client platform, from design through delivery."],
+      ["2012 – 2016", "Technology Lead, telecom", "Led development of a network assurance platform for an Australian telecom operator."],
+      ["2010 – 2012", "Technology Analyst, telecom", "Service management systems for enterprise customers of an Australian carrier."],
+      ["2007 – 2010", "Software Engineer and Senior System Engineer, telecom", "Order-to-bill platform for a European carrier, then a customer self-service portal for an Australian carrier."],
+    ],
+    certifications: ["Google Cloud Certified Professional Cloud Architect (2019)", "AWS Certified Solutions Architect – Associate (2018)", "Certified SAFe 4 Practitioner (2019)"],
+    education: ["Bachelor of Engineering, Information Technology", "Diploma in Computer Engineering"],
   },
 ];
 ---
@@ -69,6 +87,19 @@ const people = [
                 <p class="profile-role">{p.role}</p>
                 <p>{p.bio}</p>
                 <p><a href={p.linkedin} rel="noopener" target="_blank">{p.name.split(" ")[0]} on LinkedIn</a></p>
+                <details class="profile-more">
+                  <summary>Full profile</summary>
+                  <h4>Career</h4>
+                  <ol class="timeline">
+                    {p.career.map(([when, what, detail]) => (
+                      <li><time>{when}</time><div><h5>{what}</h5><p>{detail}</p></div></li>
+                    ))}
+                  </ol>
+                  <h4>Certifications</h4>
+                  <ul>{p.certifications.map((c) => <li>{c}</li>)}</ul>
+                  <h4>Education</h4>
+                  <ul>{p.education.map((e) => <li>{e}</li>)}</ul>
+                </details>
               </div>
             </article>
           ))}
@@ -76,39 +107,6 @@ const people = [
       </div>
     </section>
 
-    <section aria-labelledby="career-h">
-      <div class="wrap">
-        <h2 id="career-h">Founder's career</h2>
-        <ol class="timeline">
-          <li><time>2025 – 2026</time><div><h3>Full Stack Volunteer, non-profit (APAC)</h3><p>Operational and analytics solutions: low-code apps, n8n automation, dashboards and AI-assisted development.</p></div></li>
-          <li><time>2020 – 2025</time><div><h3>Solutions Engineer, banking</h3><p>Core banking modernisation, customer master and Open Banking integration, and small-business lending platforms at two major Australian banks.</p></div></li>
-          <li><time>2016 – 2020</time><div><h3>Solution Architect and Technical Business Analyst, telecom</h3><p>Enterprise automation (RPA) transition, end-to-end delivery of fulfilment programmes, Release Train Engineer.</p></div></li>
-          <li><time>2010 – 2016</time><div><h3>Senior Solution Designer and Product Specialist, telecom</h3><p>Order management and fulfilment architecture on Oracle OSM, UIM and AIA for carriers in Europe and Australia.</p></div></li>
-          <li><time>2007 – 2010</time><div><h3>Developer and Senior Developer, telecom and retail</h3><p>.NET web services integrating order entry and pricing systems, and store management and reporting applications.</p></div></li>
-        </ol>
-      </div>
-    </section>
 
-    <section aria-labelledby="creds-h">
-      <div class="wrap">
-        <h2 id="creds-h">Certifications and education</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>Certifications</h3>
-            <ul>
-              <li>AWS Certified Solutions Architect – Associate</li>
-              <li>SAFe Agile Scrum Master</li>
-              <li>ITIL</li>
-              <li>Machine Learning</li>
-              <li>Neural Networks and Deep Learning</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Education</h3>
-            <p>Bachelor of Engineering, Computer Science and Engineering, NMAM Institute of Technology (VTU), 2003 – 2007.</p>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 </Base>
