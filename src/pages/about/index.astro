@@ -5,11 +5,26 @@ const origin = originOf(Astro.site);
 const title = "About Studio Naarm and founder Pranav Gore | Melbourne";
 const description = "About Studio Naarm, a Melbourne studio founded by Pranav Gore: a two-decade career from developer to Solution Architect across telecom, retail, banking and non-profit work. Certifications, education and approach.";
 // dateModified is stamped by Base from SITE.updated.
+// Advisor: shown on this page only, labelled as an advisor (the studio names no team).
+const advisor = {
+  "@type": "Person",
+  "@id": `${origin}/about/#advisor-mithun-gokarn`,
+  name: "Mithun Gokarn",
+  givenName: "Mithun",
+  familyName: "Gokarn",
+  jobTitle: "Technical Advisor, Studio Naarm",
+  description: "Senior full-stack engineer and former technology lead with two decades in software across banking and telecom. Advises Studio Naarm on architecture, integration, cloud infrastructure and implementation.",
+  affiliation: { "@id": `${origin}/#org` },
+  hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: "Bachelor of Engineering, Information Technology" },
+  knowsAbout: ["Solution architecture", "Full-stack development", "Java and Spring Boot", "Go", "React", "Microservices", "Messaging and IoT (RabbitMQ, MQTT)", "Amazon Web Services", "Integration"],
+  sameAs: ["https://www.linkedin.com/in/mithun-gokarn/"],
+};
 const jsonld = [ld({
   "@type": "AboutPage",
   name: "About Studio Naarm",
   url: `${origin}/about/`,
   mainEntity: { "@id": `${origin}/#person` },
+  mentions: [advisor],
   breadcrumb: breadcrumbs(origin, [["Home", "/"], ["About", "/about/"]]),
 })];
 ---
@@ -54,6 +69,17 @@ const jsonld = [ld({
             <h3>Education</h3>
             <p>Bachelor of Engineering, Computer Science and Engineering, NMAM Institute of Technology (VTU), 2003 – 2007.</p>
           </div>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="advisor-h">
+      <div class="wrap">
+        <h2 id="advisor-h">Advisor</h2>
+        <div class="card advisor">
+          <h3>Mithun Gokarn</h3>
+          <p class="advisor-role">Technical Advisor</p>
+          <p>Mithun is a senior full-stack engineer with two decades in software. He works on banking platforms today, and before that he was a technology lead and solutions architect on telecom systems in Australia and Europe. He advises Studio Naarm on architecture, integration, cloud infrastructure and implementation.</p>
+          <p><a href="https://www.linkedin.com/in/mithun-gokarn/" rel="noopener" target="_blank">Mithun on LinkedIn</a></p>
         </div>
       </div>
     </section>
