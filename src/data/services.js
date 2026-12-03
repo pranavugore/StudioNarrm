@@ -15,9 +15,9 @@ export const ALL_SERVICES = [
     eyebrow: "Insights and dashboards",
     tags: "Dashboards · Insights · Data stories",
     blurb: "business insight dashboards, data pipelines and interactive data stories, with live examples",
-    kicker: "Not sure what's actually working?",
+    kicker: "Questions your reports can't answer?",
     title: "See what's <i>working</i>",
-    summary: "We bring your sales, jobs, costs and customers together from your accounting, CRM and spreadsheets, then show you what's working, what isn't and what needs attention, so you can make decisions on facts instead of gut feel.",
+    summary: "You know your business. We connect the data behind it, from accounting, CRM, bookings and spreadsheets, so you can test the questions you care about: what's driving sales, what's costing more than it should, and what needs attention. You lead, we build.",
     feats: [
       ["Dashboards", "Trends, comparisons and shares at a glance, refreshed automatically so nobody updates them by hand."],
       ["Data pipelines", "Scheduled loads from your systems into a proper database, with checks that catch bad data early."],
