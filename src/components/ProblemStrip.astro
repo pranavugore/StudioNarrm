@@ -1,0 +1,16 @@
+---
+// "Problems this fixes": the home page problem cards that point to this service, shown near the top of its page.
+import { problemsFor } from "../data/problems.js";
+const { slug } = Astro.props;
+const list = problemsFor(slug);
+---
+{list.length > 0 && (
+  <section class="section strip" aria-labelledby={`strip-${slug}-h`}>
+    <div class="wrap">
+      <span class="eyebrow" id={`strip-${slug}-h`}>Problems this fixes</span>
+      <ul class="strip-list">
+        {list.map((x) => <li class={x.tone}><h3>“{x.q}”</h3><p>{x.fix}</p></li>)}
+      </ul>
+    </div>
+  </section>
+)}

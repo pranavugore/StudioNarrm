@@ -4,29 +4,32 @@ import "../../styles/data-viz.css";
 import { VIZ } from "../../data/viz.js";
 import { originOf, breadcrumbs, ld } from "../../lib/schema.js";
 import { two } from "../../lib/format.js";
+import ProblemStrip from "../../components/ProblemStrip.astro";
 const origin = originOf(Astro.site);
-const title = "Data Visualisation | Studio Naarm, Melbourne";
-const description = "Interactive data visualisation examples from Studio Naarm: a classic analytics dashboard plus creative charts, from radial timelines and beeswarms to sankeys, hex maps and chord diagrams.";
+const title = "Small Business Dashboards & Data Insights, Melbourne | Studio Naarm";
+const description = "See what's working in your business: Studio Naarm brings your accounting, CRM and spreadsheet data into one dashboard that shows what's working, what isn't and what needs attention. Live examples, from everyday dashboards to data stories.";
 const jsonld = [ld({
   "@type": "WebPage",
-  name: "Data visualisation",
+  name: "Insights and dashboards",
   url: `${origin}/data-viz/`,
   description,
   author: { "@id": `${origin}/#person` },
-  about: ["Data visualisation", "Dashboards", "D3.js", "Analytics"],
-  breadcrumb: breadcrumbs(origin, [["Home", "/"], ["Data visualisation", "/data-viz/"]]),
+  about: ["Business intelligence", "Dashboards", "Data visualisation", "Analytics", "D3.js"],
+  breadcrumb: breadcrumbs(origin, [["Home", "/"], ["Insights and dashboards", "/data-viz/"]]),
 })];
 ---
 <Base title={title} description={description} jsonld={jsonld} current="data-viz">
 <main class="dv">
   <div class="dv-hero">
     <div class="wrap">
-      <span class="eyebrow">Data visualisation</span>
-      <h1>From a reliable dashboard to data people remember.</h1>
-      <p class="lead">Most teams need two things from their data. They need a dashboard they can trust every morning, and sometimes a way to tell a story that sticks. We build both. Hover, click and filter anything below.</p>
+      <span class="eyebrow">Insights and dashboards</span>
+      <h1>See what's working, what isn't, and what needs attention.</h1>
+      <p class="lead">Most small businesses have the answers already, scattered across the accounting software, the CRM and a dozen spreadsheets. We bring them into one place that updates itself, and build a view you can trust every morning: what's growing, what's slipping, and what to deal with this week. When the story matters, we make it memorable too. Hover, click and filter anything below.</p>
       <span class="note">All charts on this page use illustrative data. Client data is never shown.</span>
     </div>
   </div>
+
+  <ProblemStrip slug="data-viz" />
 
   <section aria-labelledby="dash-h">
     <div class="wrap">
