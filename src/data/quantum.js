@@ -10,7 +10,8 @@ export const PQ = {
   name: "Quantum-ready check",
   articleHref: "/articles/post-quantum-encryption-australian-small-business/",
   // The free first call. Uses the same booking page as every other "book" button (SITE.bookingUrl).
-  call: "Book a free 30-minute call",
+  // Call length shown on the page. The booking link (SITE.bookingUrl) is shared with the 30-minute automation check.
+  call: "Book a free 20-minute call",
   checkSubject: "Quantum-ready check",
   reviewed: "2026-12-04",
   // PRICE PLACEHOLDER. Not decided yet. Set a number (ex GST), e.g. price: 1900, and the page, structured data
@@ -111,7 +112,7 @@ export const PQ_FAQ = [
   ["What does moving to post-quantum encryption involve for a small business?", "Five steps: list where you use encryption, work out which data must stay private longest, decide what to fix first, make the changes (website, custom software, remote access, devices, backups) and ask your suppliers about their plans. Much of it is configuration and updates rather than new systems."],
   ["Can you make my business quantum-proof?", "No one can honestly promise that, and new research in December 2026 questioned some of the new standards over the long term. We help your business get quantum-ready: hybrid encryption wherever it's available, so you're never weaker than today, set up so it can be changed again as the standards settle."],
   ["Do Microsoft 365, Google Workspace or Xero handle this for me?", "Large cloud providers are updating their own services, and we check their plans for you. You still need to handle the parts you control: your website and domain, remote access, network devices, backups, and any custom software or automations that connect to those services."],
-  ["How much does the Quantum-ready check cost?", "The check is a fixed price, agreed in writing on a free 30-minute call before any work starts. Any larger update work it finds, such as VPN, custom apps or device replacements, is quoted separately so you can decide what to do and when."],
+  ["How much does the Quantum-ready check cost?", "The check is a fixed price, agreed in writing on a free 20-minute call before any work starts. Any larger update work it finds, such as VPN, custom apps or device replacements, is quoted separately so you can decide what to do and when."],
   ["Is this required by law?", "No. There is no law requiring an Australian small business to move to post-quantum encryption. The Australian Signals Directorate publishes guidance for organisations, and larger customers may start asking about it in contracts. We follow ASD's published approach; we aren't accredited by it."],
   ["Do you work outside Melbourne?", "Yes. We're based in Melbourne and work remotely with businesses across Victoria and the rest of Australia."],
 ];

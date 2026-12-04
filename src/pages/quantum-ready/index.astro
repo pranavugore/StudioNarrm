@@ -26,7 +26,7 @@ const jsonld = [
     areaServed: [{ "@type": "City", name: "Melbourne" }, { "@type": "State", name: "Victoria" }, { "@type": "Country", name: "Australia" }],
     hasOfferCatalog: { "@type": "OfferCatalog", name: PQ.name, itemListElement: DELIVERABLES.map(([n, d]) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: n, description: d } })) },
     offers: [
-      { "@type": "Offer", name: "Free 30-minute call", price: 0, priceCurrency: "AUD", ...(SITE.bookingUrl ? { url: SITE.bookingUrl } : {}) },
+      { "@type": "Offer", name: "Free 20-minute call", price: 0, priceCurrency: "AUD", ...(SITE.bookingUrl ? { url: SITE.bookingUrl } : {}) },
       ...(PQ.price ? [{ "@type": "Offer", name: PQ.name, price: PQ.price, priceCurrency: "AUD", url: url + "#price", priceSpecification: { "@type": "UnitPriceSpecification", price: PQ.price, priceCurrency: "AUD", valueAddedTaxIncluded: false } }] : []),
     ],
     subjectOf: { "@id": origin + PQ.articleHref },
@@ -125,7 +125,7 @@ const jsonld = [
             <h3>{PQ.name}</h3>
             <p class="price">{PQ.price ? <><b>{money(PQ.price)}</b> <span>+ GST fixed price</span></> : <b>Fixed price</b>}</p>
             <ul>{DELIVERABLES.map(([n]) => <li>{n}</li>)}</ul>
-            <p class="note">{PQ.price ? "Larger update work is quoted separately." : "We agree the price with you on the free 30-minute call, in writing, before any work starts. Larger update work is quoted separately."}</p>
+            <p class="note">{PQ.price ? "Larger update work is quoted separately." : "We agree the price with you on the free 20-minute call, in writing, before any work starts. Larger update work is quoted separately."}</p>
             <a class="btn tone" href={bookHref()} {...ext}>{PQ.call}</a>
           </article>
           <div class="price-side">
@@ -182,7 +182,7 @@ const jsonld = [
       <div class="wrap">
         <div>
           <h2 id="contact-h">Start your move to post-quantum encryption</h2>
-          <p>Book a free 30-minute call. We'll ask where your data lives and how long it must stay private, and tell you what the check would cover and cost. No obligation.</p>
+          <p>Book a free 20-minute call. We'll ask where your data lives and how long it must stay private, and tell you what the check would cover and cost. No obligation.</p>
           <p><a class="btn" href={bookHref()} {...ext}>{PQ.call}</a></p>
           <p>Prefer to read first? <a href={PQ.articleHref}>What the new warnings mean for Australian small businesses</a>.</p>
         </div>
