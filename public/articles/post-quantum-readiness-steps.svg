@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d">
+<title id="t">Harvest now, decrypt later, and five steps to get ready</title>
+<desc id="d">Today, encrypted data is copied. For years, it is stored. Later, it is unlocked once the encryption is broken. Five steps to get ready: locate, assess, triage, implement, communicate.</desc>
+<style>
+text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1d1d1f}
+.h{font-size:40px;font-weight:800}.s{font-size:22px;fill:#6e6e73}
+.k{font-size:17px;font-weight:700;letter-spacing:1.5px}.big{font-size:28px;font-weight:700}.it{font-size:20px;fill:#3a3a3c}
+.n{font-size:34px;font-weight:800;fill:#8944ab}.st{font-size:24px;font-weight:700}.sd{font-size:18px;fill:#6e6e73}
+</style>
+<rect width="1200" height="700" rx="28" fill="#f5f5f7"/>
+<text x="60" y="80" class="h">The data copied today is the risk</text>
+<text x="60" y="116" class="s">Attackers can store encrypted data now and unlock it once the encryption is broken.</text>
+<g transform="translate(60,150)">
+ <rect width="320" height="170" rx="20" fill="#fff" stroke="#d2d2d7"/>
+ <text x="28" y="48" class="k" style="fill:#0066cc">TODAY</text><text x="28" y="92" class="big">Copied</text>
+ <text x="28" y="128" class="it">Encrypted data is</text><text x="28" y="152" class="it">intercepted or stolen.</text>
+</g>
+<text x="400" y="245" style="font-size:40px;fill:#6e6e73">→</text>
+<g transform="translate(440,150)">
+ <rect width="320" height="170" rx="20" fill="#fff" stroke="#d2d2d7"/>
+ <text x="28" y="48" class="k" style="fill:#6e6e73">FOR YEARS</text><text x="28" y="92" class="big">Stored</text>
+ <text x="28" y="128" class="it">Kept cheaply until it</text><text x="28" y="152" class="it">can be read.</text>
+</g>
+<text x="780" y="245" style="font-size:40px;fill:#6e6e73">→</text>
+<g transform="translate(820,150)">
+ <rect width="320" height="170" rx="20" fill="#fff" stroke="#c93400" stroke-width="2"/>
+ <text x="28" y="48" class="k" style="fill:#c93400">LATER</text><text x="28" y="92" class="big">Unlocked</text>
+ <text x="28" y="128" class="it">Health, legal and financial</text><text x="28" y="152" class="it">records exposed.</text>
+</g>
+<text x="60" y="390" class="big">Five steps to get ready</text>
+<g transform="translate(60,420)">
+ <rect x="0" width="204" height="210" rx="18" fill="#fff" stroke="#d2d2d7"/>
+ <text x="22" y="54" class="n">1</text><text x="22" y="96" class="st">Locate</text>
+ <text x="22" y="134" class="sd">List where your</text><text x="22" y="158" class="sd">business uses</text><text x="22" y="182" class="sd">encryption.</text>
+ <rect x="219" width="204" height="210" rx="18" fill="#fff" stroke="#d2d2d7"/>
+ <text x="241" y="54" class="n">2</text><text x="241" y="96" class="st">Assess</text>
+ <text x="241" y="134" class="sd">Which data must</text><text x="241" y="158" class="sd">stay private for</text><text x="241" y="182" class="sd">years?</text>
+ <rect x="438" width="204" height="210" rx="18" fill="#fff" stroke="#d2d2d7"/>
+ <text x="460" y="54" class="n">3</text><text x="460" y="96" class="st">Triage</text>
+ <text x="460" y="134" class="sd">Long-lived data</text><text x="460" y="158" class="sd">and old systems</text><text x="460" y="182" class="sd">go first.</text>
+ <rect x="657" width="204" height="210" rx="18" fill="#fff" stroke="#d2d2d7"/>
+ <text x="679" y="54" class="n">4</text><text x="679" y="96" class="st">Implement</text>
+ <text x="679" y="134" class="sd">Update, switch on</text><text x="679" y="158" class="sd">new options, plan</text><text x="679" y="182" class="sd">replacements.</text>
+ <rect x="876" width="204" height="210" rx="18" fill="#fff" stroke="#d2d2d7"/>
+ <text x="898" y="54" class="n">5</text><text x="898" y="96" class="st">Communicate</text>
+ <text x="898" y="134" class="sd">Ask suppliers,</text><text x="898" y="158" class="sd">brief staff,</text><text x="898" y="182" class="sd">review often.</text>
+</g>
+<text x="60" y="672" class="sd">Sources: ASD, NSA, CISA · studionaarm.com</text>
+</svg>
