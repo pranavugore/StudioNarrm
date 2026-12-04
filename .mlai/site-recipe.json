@@ -1,0 +1,151 @@
+{
+  "body": {
+    "format": "markdown"
+  },
+  "build": {
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "output_dir": "dist"
+  },
+  "edited": {},
+  "identity": {
+    "app_root": "",
+    "branch": "main",
+    "connection": "7b0f3392-080b-40fe-ac02-ddbd2886b0a7",
+    "generation": 1,
+    "repo": "pranavugore/StudioNarrm",
+    "repository": 1425348659
+  },
+  "kind": "site_recipe_v2",
+  "pinned": {
+    "src/pages/articles/index.astro": "9661fdc569203680bb5b337c69a18629e423663730caac8fac922d5f7778cd62"
+  },
+  "proof": {
+    "adopted_listing_source": "src/pages/articles/index.astro",
+    "bounds": {
+      "added_bytes": 0,
+      "files_changed": 1,
+      "limits": {
+        "added_bytes": 60000,
+        "files": 15,
+        "modified_files": 5,
+        "removed_lines": 20
+      },
+      "new_external_origins": 0,
+      "success": true,
+      "violations": []
+    },
+    "build": {
+      "assembled": false,
+      "base_seconds": 15.51,
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "declared_ignored": [],
+      "framework": "astro",
+      "output_dir": "dist",
+      "sources": {
+        "command": "declaration",
+        "install": "lockfile:package-lock.json",
+        "output_dir": "declaration"
+      }
+    },
+    "builds_run": [
+      "base",
+      "candidate-1",
+      "proof-1"
+    ],
+    "candidate_sha256": "24067c5ea0c74c7ff08b398bb1686fbe83ec112d118d77888b7d56dcb7d18c18",
+    "check": "model_led_result_check",
+    "coverage": {
+      "detail_limit": 300,
+      "detailed": 14,
+      "hash_only": 34,
+      "masked_files": 0
+    },
+    "discovery": {
+      "app_root": "",
+      "candidate_sha256": "24067c5ea0c74c7ff08b398bb1686fbe83ec112d118d77888b7d56dcb7d18c18",
+      "claim_sha256": "95ebfe9ccd99ab5365b952ab0619258c48df7244771eed0efaaee6cb9cf63bc2",
+      "evidence_sha256": "a4d65d0571e9c17b72583efdcfa86117dcf3f859e2301c133afd6e9cf704855c",
+      "proof_id": "1f7496e6e46d4dc79f14152b9779154f",
+      "recipe_sha256": "e46276e2cb88c82ee313021f3163913c539b8d829f5bb2f8b803c035cf5df621",
+      "source_sha": "6069e434d9e94467e56cd49d7e90ff7a83d0bff6",
+      "version": 1
+    },
+    "existing_files_modified": [
+      {
+        "lines_added": 0,
+        "lines_removed": 1,
+        "path": "src/pages/articles/index.astro"
+      }
+    ],
+    "findings": [],
+    "kind": "setup_result_proof",
+    "listing_route": "/articles",
+    "points": {
+      "article_renders": true,
+      "builds": true,
+      "existing_unchanged": true,
+      "listing_shows": true
+    },
+    "proof_id": "1f7496e6e46d4dc79f14152b9779154f",
+    "reasons": [],
+    "recipe_sha256": "e46276e2cb88c82ee313021f3163913c539b8d829f5bb2f8b803c035cf5df621",
+    "reviewed_listing_label_sha256": "b14ac78a46e90b7137f90518d51ce3677cf078db540d60d17097b6c40e25abf2",
+    "reviewed_listing_text_changes": 0,
+    "route_counts": {
+      "html": 14,
+      "other": 34,
+      "total": 48
+    },
+    "shared_bundle_changed": [],
+    "stage": null,
+    "stop": null,
+    "success": true,
+    "test_articles": [
+      {
+        "article_prerendered": true,
+        "detail_status": 200,
+        "detail_url_path": "/articles/ts3pg-p2v4ad/",
+        "listing_links_entry": true,
+        "proof_id": "2de9b6c8961546a0a6fa6144e7212166",
+        "sitemap_lists_entry": false,
+        "unknown_slug_marker_absent": true,
+        "unknown_slug_status": 404,
+        "unknown_url_path": "/articles/fyxdd-puelg4/"
+      },
+      {
+        "article_prerendered": true,
+        "detail_status": 200,
+        "detail_url_path": "/articles/zwgu6-ctjjyl/",
+        "listing_links_entry": true,
+        "proof_id": "f67b1dfba2d04b7b902b9522fdd5d961",
+        "sitemap_lists_entry": false,
+        "unknown_slug_marker_absent": true,
+        "unknown_slug_status": 404,
+        "unknown_url_path": "/articles/m0te6-qm3q80/"
+      }
+    ],
+    "version": 1
+  },
+  "recipe_sha256": "f49db4352a735f15fef35a81966154362aae7f35f5cecc49db8d39a38afeb752",
+  "routes": {
+    "detail": "/articles/{slug}/",
+    "listing": "/articles/"
+  },
+  "schema_version": 2,
+  "source_sha": "6069e434d9e94467e56cd49d7e90ff7a83d0bff6",
+  "steps": [
+    {
+      "op": "write_file",
+      "path": "src/content/articles/{slug}.md",
+      "template": "---\ntitle: {{title|yaml_string}}\ndescription: {{description|yaml_string}}\ndate: {{date_iso|yaml_string}}\ndraft: false\n---\n\n{{body_markdown|raw}}\n"
+    }
+  ]
+}
