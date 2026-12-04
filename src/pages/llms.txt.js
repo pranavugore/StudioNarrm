@@ -1,5 +1,6 @@
 import { SERVICES } from "../data/services.js";
 import { SITE } from "../data/site.js";
+import { PILLARS } from "../data/problems.js";
 import { SHOW_GP } from "../data/flags.js";
 import { GP, PACKAGES, CARE_PLAN, FOUNDING } from "../data/gp.js";
 import { priceLine, CHECK } from "../data/automation.js";
@@ -16,6 +17,7 @@ export async function GET({ site }) {
   const articles = await getArticles();
   const md = (path) => `${origin}${path}index.md`;
   const articleLines = articles.map((a) => `- [${a.data.title}](${md(articleHref(a))}) (${isoDate(a.data.date)}): ${a.data.description}\n`).join("");
+  const problems = PILLARS.map((p) => `### ${p.name}\n` + p.problems.map((x) => `- "${x.q}" ${x.fix}${x.service ? ` See [${SERVICES.find((sv) => sv.slug === x.service)?.eyebrow}](${md(`/${x.service}/`)}).` : ""}\n`).join("")).join("\n");
   const services = SERVICES.map((sv) => `- [${sv.eyebrow}](${md(sv.href)}): ${sv.blurb}\n`).join("");
   return new Response(`# ${SITE.brand}
 
@@ -32,6 +34,9 @@ ${SHOW_GP ? `- General practices in Victoria, especially regional and rural clin
 ` : ""}
 Based in Melbourne, Victoria, Australia. Works across Australia, remotely or in person.
 
+## Problems we solve
+
+${problems}
 ## How a project works
 
 1. Understand: a short call to learn what's needed, who it's for and what good looks like.
@@ -41,7 +46,7 @@ Based in Melbourne, Victoria, Australia. Works across Australia, remotely or in 
 
 To start: ${SITE.bookingUrl ? `book the ${CHECK.name.toLowerCase()} at ${SITE.bookingUrl}, ` : ""}email ${SITE.email}${SITE.phone ? `, call ${SITE.phoneDisplay}` : ""} with a line on what you're trying to do, or use the form at ${origin}/#contact. LinkedIn: ${SITE.linkedin}
 
-Recent and current work: an operational analytics web app, n8n data pipelines and AI agents, Google AppSheet apps, moving a fleet of 100+ RPA robots in-house at a national telco, and the Stolen Minutes app (in progress).
+Recent and current work: an operational analytics web app, n8n data pipelines and AI agents, Google AppSheet apps, moving a fleet of 100+ RPA robots in-house at a national telco, and the Stolen Minutes app (in progress). From technical advisor Mithun Gokarn's career: an enterprise contact centre on Amazon Connect, an MCP server connecting a business application to an AI assistant, shared cloud platform tooling (Terraform, Helm, Kubernetes, Kafka) and a real-time IoT data platform.
 
 ## Services
 ${services}

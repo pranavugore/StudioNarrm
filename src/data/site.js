@@ -19,7 +19,7 @@ export const SITE = {
     "Solution Designer and Architect with two decades of experience building enterprise applications, integrations, data analytics solutions and workflow automation.",
   // When the site first went up (ProfilePage dateCreated) and when it last changed (dateModified, footer).
   created: "2026-10-16",
-  updated: "2026-11-20",
+  updated: "2026-12-04",
   // Google Tag Manager container. Analytics (and later Meta Pixel) tags are managed inside GTM. Set to "" to turn tracking off.
   gtmId: "GTM-KTJBT87D",
   // Booking page for the free check (Google Calendar appointment schedule, see README "Bookings").

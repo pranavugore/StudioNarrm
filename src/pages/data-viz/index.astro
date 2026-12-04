@@ -4,29 +4,32 @@ import "../../styles/data-viz.css";
 import { VIZ } from "../../data/viz.js";
 import { originOf, breadcrumbs, ld } from "../../lib/schema.js";
 import { two } from "../../lib/format.js";
+import ProblemStrip from "../../components/ProblemStrip.astro";
 const origin = originOf(Astro.site);
-const title = "Data Visualisation | Studio Naarm, Melbourne";
-const description = "Interactive data visualisation examples from Studio Naarm: a classic analytics dashboard plus creative charts, from radial timelines and beeswarms to sankeys, hex maps and chord diagrams.";
+const title = "Small Business Dashboards & Data Insights, Melbourne | Studio Naarm";
+const description = "Studio Naarm connects your accounting, CRM, bookings and spreadsheet data into one place, and builds dashboards with you around the questions you want answered. Live examples, from everyday dashboards to data stories.";
 const jsonld = [ld({
   "@type": "WebPage",
-  name: "Data visualisation",
+  name: "Insights and dashboards",
   url: `${origin}/data-viz/`,
   description,
   author: { "@id": `${origin}/#person` },
-  about: ["Data visualisation", "Dashboards", "D3.js", "Analytics"],
-  breadcrumb: breadcrumbs(origin, [["Home", "/"], ["Data visualisation", "/data-viz/"]]),
+  about: ["Business intelligence", "Dashboards", "Data visualisation", "Analytics", "D3.js"],
+  breadcrumb: breadcrumbs(origin, [["Home", "/"], ["Insights and dashboards", "/data-viz/"]]),
 })];
 ---
 <Base title={title} description={description} jsonld={jsonld} current="data-viz">
 <main class="dv">
   <div class="dv-hero">
     <div class="wrap">
-      <span class="eyebrow">Data visualisation</span>
-      <h1>From a reliable dashboard to data people remember.</h1>
-      <p class="lead">Most teams need two things from their data. They need a dashboard they can trust every morning, and sometimes a way to tell a story that sticks. We build both. Hover, click and filter anything below.</p>
+      <span class="eyebrow">Insights and dashboards</span>
+      <h1>Your data, in one place, answering your questions.</h1>
+      <p class="lead">You know your business. The data behind it is usually spread across the accounting software, the CRM, bookings and a dozen spreadsheets. We bring it into one place that updates itself, then work with you on what to compare and correlate, so you can see what's driving results and what needs attention. You lead with the questions, we build the views. When the story matters, we make it memorable too. Hover, click and filter anything below.</p>
       <span class="note">All charts on this page use illustrative data. Client data is never shown.</span>
     </div>
   </div>
+
+  <ProblemStrip slug="data-viz" />
 
   <section aria-labelledby="dash-h">
     <div class="wrap">
