@@ -8,6 +8,23 @@ import { SHOW_GP } from "./flags.js";
 
 export const ALL_SERVICES = [
   {
+    slug: "data-viz",
+    href: "/data-viz/",
+    tone: "t-data",
+    art: "data",
+    eyebrow: "Insights and dashboards",
+    tags: "Dashboards · Insights · Data stories",
+    blurb: "business insight dashboards, data pipelines and interactive data stories, with live examples",
+    kicker: "Questions your reports can't answer?",
+    title: "Your data, <i>joined up</i>",
+    summary: "You know your business. We connect the data behind it, from accounting, CRM, bookings and spreadsheets, so you can test the questions you care about: what's driving sales, what's costing more than it should, and what needs attention. You lead, we build.",
+    feats: [
+      ["Dashboards", "Trends, comparisons and shares at a glance, refreshed automatically so nobody updates them by hand."],
+      ["Data pipelines", "Scheduled loads from your systems into a proper database, with checks that catch bad data early."],
+      ["Data stories", "Interactive charts for reports, funders and campaigns, built to explain rather than just display."],
+    ],
+  },
+  {
     slug: "automation",
     href: "/automation/",
     tone: "t-rpa",
@@ -52,32 +69,15 @@ export const ALL_SERVICES = [
     },
   },
   {
-    slug: "data-viz",
-    href: "/data-viz/",
-    tone: "t-data",
-    art: "data",
-    eyebrow: "Data analytics & visualisation",
-    tags: "Dashboards · Data stories",
-    blurb: "dashboards, data pipelines and interactive data stories, with live examples",
-    kicker: "Drowning in spreadsheets?",
-    title: "See your numbers <i>clearly</i>",
-    summary: "We pull your data out of forms, CRMs and spreadsheets into one clean model, then build the views people actually use: an everyday dashboard, or something more memorable when the story matters.",
-    feats: [
-      ["Dashboards", "Trends, comparisons and shares at a glance, refreshed automatically so nobody updates them by hand."],
-      ["Data pipelines", "Scheduled loads from your systems into a proper database, with checks that catch bad data early."],
-      ["Data stories", "Interactive charts for reports, funders and campaigns, built to explain rather than just display."],
-    ],
-  },
-  {
     slug: "agent-ready",
     href: "/agent-ready/",
     tone: "t-flow",
     art: "agents",
-    eyebrow: "Prepare your business for agents",
+    eyebrow: "Get recommended by AI",
     tags: "AEO · GEO · MCP",
     blurb: "AI visibility (AEO/GEO), structured data, llms.txt, APIs and MCP servers for AI agents, internal AI agents",
     kicker: "Will AI assistants recommend you?",
-    title: "Get <i>agent-ready</i>",
+    title: "Get <i>recommended</i> by AI",
     summary: "People now ask ChatGPT, Claude, Gemini and Perplexity what to buy and who to call, and AI agents are starting to book and order on their behalf. We make your business easy for them to find, understand and act on.",
     feats: [
       ["Be found by AI", "Structured data, llms.txt and content shaped for answer engines (AEO and GEO), not just Google."],
@@ -104,7 +104,7 @@ export const ALL_SERVICES = [
     eyebrow: "Custom apps and websites",
     tags: "Websites · Web apps · Mobile",
     blurb: "custom websites, AppSheet and low-code apps, web and mobile apps, portals and product MVPs",
-    kicker: "Off-the-shelf doesn't quite fit?",
+    kicker: "Software doesn't fit how you work?",
     title: "Apps and websites built for <i>your</i> way of working",
     summary: "From a quick AppSheet app for the team in the field to a fast, custom website or a full web platform, we design and build software around how your people actually work, and ship it quickly with AI-assisted development.",
     feats: [

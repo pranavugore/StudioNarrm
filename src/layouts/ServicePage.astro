@@ -1,6 +1,7 @@
 ---
 import Base from "./Base.astro";
 import ServiceArt from "../components/ServiceArt.astro";
+import ProblemStrip from "../components/ProblemStrip.astro";
 import { SERVICES } from "../data/services.js";
 import { SITE, bookHref } from "../data/site.js";
 import { AUTO_PLANS, FOUNDING, CHECK } from "../data/automation.js";
@@ -58,6 +59,8 @@ const steps = [
         <ServiceArt name={s.art} />
       </div>
     </section>
+
+    <ProblemStrip slug={slug} />
 
     <section class="section" id="what" aria-labelledby="what-h">
       <div class="wrap">
