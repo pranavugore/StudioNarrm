@@ -64,6 +64,8 @@ You won't be writing encryption code. For most small businesses, the work falls 
 
 The work that matters is knowing which bucket each of your systems is in.
 
+![Diagram: three kinds of system in a small business. Updated for you by suppliers (Microsoft 365, Google Workspace, Xero, browsers, payment providers); settings you control (website SSL, domain and CDN, VPN, custom apps and automations); and things that can't change and need replacing (old routers, backup boxes, on-site servers). Below, a timeline: start now, a written plan by end of 2026, critical systems moving by end of 2028, and 2030 at the latest.](/articles/quantum-ready-small-business.svg)
+
 ## Five steps to start this month
 
 1. **List where encryption lives.** Website and email, cloud apps, remote access and VPN, Wi-Fi and firewall, backups, payment systems, and any custom software or automations that connect to other services. A spreadsheet is enough.
