@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import { originOf, breadcrumbs, ld } from "../../lib/schema.js";
 const origin = originOf(Astro.site);
 const title = "Work and Case Studies | Studio Naarm, Melbourne";
-const description = "Case studies from Studio Naarm founder Pranav Gore: AI agents, n8n data pipelines, analytics dashboards, banking integration and migration, RPA and telecom fulfilment architecture.";
+const description = "Case studies from Studio Naarm founder Pranav Gore and technical advisor Mithun Gokarn: AI agents, n8n data pipelines, analytics dashboards, Amazon Connect contact centres, MCP servers, cloud platforms, banking integration, RPA and telecom fulfilment.";
 // dateModified is stamped by Base from SITE.updated.
 const jsonld = [ld({
   "@type": "CollectionPage",
@@ -11,6 +11,7 @@ const jsonld = [ld({
   url: `${origin}/work/`,
   author: { "@id": `${origin}/#person` },
   about: { "@id": `${origin}/#person` },
+  mentions: [{ "@type": "Person", "@id": `${origin}/about/#advisor-mithun-gokarn`, name: "Mithun Gokarn", url: `${origin}/about/` }],
   breadcrumb: breadcrumbs(origin, [["Home", "/"], ["Work", "/work/"]]),
 })];
 ---
@@ -20,7 +21,7 @@ const jsonld = [ld({
       <div class="wrap">
         <span class="eyebrow">Case studies</span>
         <h1>Work: integration, analytics and automation</h1>
-        <p class="lead">These case studies come from founder Pranav Gore's work, before and since starting Studio Naarm. Each one describes the type of problem, the approach and the skills involved. Organisations, data and internal details are deliberately left out.</p>
+        <p class="lead">These case studies come from founder Pranav Gore's work, before and since starting Studio Naarm, and from technical advisor Mithun Gokarn's engineering career. Each one describes the type of problem, the approach and the skills involved. Organisations, data and internal details are deliberately left out.</p>
       </div>
     </section>
 
@@ -110,6 +111,57 @@ const jsonld = [ld({
           <dl>
             <dt>Skills</dt><dd><ul class="tags"><li>Oracle OSM</li><li>Oracle UIM</li><li>webMethods</li><li>Process optimisation</li></ul></dd>
             <dt>Outcome</dt><dd>Automated reconciliation and outage mitigation significantly reduced support effort and operating cost, recovered lost revenue and lifted customer satisfaction.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="advisor-h">
+      <div class="wrap">
+        <h2 id="advisor-h">From our technical advisor</h2>
+        <p class="lead">Work by <a href="/about/">Mithun Gokarn</a>, Studio Naarm's technical advisor, from his engineering career in banking and technology outside the studio.</p>
+
+        <article class="case t-flow" id="amazon-connect">
+          <h3>Enterprise contact centre on Amazon Connect</h3>
+          <p class="answer">Mithun provides technical leadership for the foundational delivery of an enterprise contact centre on Amazon Connect, connecting it to the systems behind it and retiring separate legacy tools.</p>
+          <dl>
+            <dt>Problem</dt><dd>Customer contact ran across siloed legacy solutions, each with its own integrations and history.</dd>
+            <dt>Approach</dt><dd>Analysed and modernised the integrations with downstream systems using AWS Lambda, built data pipelines to migrate chat transcripts from the legacy platform, and worked with vendor, architecture, business, testing and security teams.</dd>
+            <dt>Skills</dt><dd><ul class="tags"><li>Amazon Connect</li><li>AWS Lambda</li><li>Contact centre integration</li><li>Data migration</li><li>Technical leadership</li></ul></dd>
+            <dt>Outcome</dt><dd>One contact centre platform in place of several siloed ones, with customer conversation history carried across.</dd>
+          </dl>
+        </article>
+
+        <article class="case t-flow" id="mcp-server">
+          <h3>MCP server connecting a business application to an AI assistant</h3>
+          <p class="answer">Mithun built a Model Context Protocol (MCP) server that lets an in-house AI assistant used by front-line staff look up and work with data from a business application.</p>
+          <dl>
+            <dt>Problem</dt><dd>Staff using an AI assistant had no safe, structured way for it to reach the information held in a core business application.</dd>
+            <dt>Approach</dt><dd>Implemented an MCP server with Spring Boot that exposes the application's capabilities to the assistant through defined tools, within the organisation's security controls.</dd>
+            <dt>Skills</dt><dd><ul class="tags"><li>Model Context Protocol</li><li>AI agents</li><li>Spring Boot</li><li>API design</li></ul></dd>
+            <dt>Outcome</dt><dd>The AI assistant can answer with real business data instead of general knowledge, through a controlled interface.</dd>
+          </dl>
+        </article>
+
+        <article class="case t-rpa" id="platform-engineering">
+          <h3>Faster, safer releases with shared cloud platform tooling</h3>
+          <p class="answer">Mithun built reusable infrastructure-as-code and deployment patterns that many teams use to run services on Kubernetes and Kafka.</p>
+          <dl>
+            <dt>Problem</dt><dd>Teams set up infrastructure in different ways, releases were infrequent, and developers waited days to test features against shared services.</dd>
+            <dt>Approach</dt><dd>Reusable Terraform modules and Helm libraries for Kubernetes and managed Kafka, a blue/green deployment pattern tied into change management, containerised local development environments, and shared Java libraries for data models, security and logging.</dd>
+            <dt>Skills</dt><dd><ul class="tags"><li>Terraform</li><li>Helm</li><li>Kubernetes</li><li>Apache Kafka</li><li>Blue/green deployment</li><li>CI/CD</li></ul></dd>
+            <dt>Outcome</dt><dd>Production releases went from monthly to several times a week, and feature development cycles dropped from days to hours.</dd>
+          </dl>
+        </article>
+
+        <article class="case t-data" id="iot-platform">
+          <h3>Real-time IoT data platform</h3>
+          <p class="answer">Mithun owned the architecture of a cloud-based IoT platform that ingests and analyses environmental sensor data in real time.</p>
+          <dl>
+            <dt>Problem</dt><dd>The platform had to take in data from many device types, add new devices without code changes, and serve both live and historical analytics.</dd>
+            <dt>Approach</dt><dd>Event-driven microservices with low-latency messaging over MQTT, AMQP and RabbitMQ, analytics on Elasticsearch and relational databases, token-based security across services, a React admin and monitoring interface, and a migration of the hosting to AWS.</dd>
+            <dt>Skills</dt><dd><ul class="tags"><li>Event-driven architecture</li><li>IoT</li><li>MQTT and RabbitMQ</li><li>Elasticsearch</li><li>AWS migration</li><li>React</li></ul></dd>
+            <dt>Outcome</dt><dd>New devices onboarded without platform changes, and the admin interface supported the commercial rollout of a new revenue stream.</dd>
           </dl>
         </article>
       </div>
