@@ -1,5 +1,5 @@
 import { SERVICES } from "./services.js";
-import { SHOW_GP } from "./flags.js";
+import { SHOW_GP, SHOW_QUANTUM } from "./flags.js";
 
 export const SITE = {
   brand: "Studio Naarm",
@@ -40,6 +40,7 @@ export const KNOWS_ABOUT = [
   "AI agents", "Large language models", "Model Context Protocol", "Answer engine optimisation", "Generative engine optimisation",
   "Structured data", "Data analytics", "Data visualisation", "Dashboards", "ETL", "PostgreSQL", "Google AppSheet",
   "Low-code development", "Web development",
+  ...(SHOW_QUANTUM ? ["Post-quantum cryptography", "Post-quantum encryption migration", "Crypto-agility"] : []),
   ...(SHOW_GP ? ["My Health Record Security and Access Policy", "Secure messaging for general practice"] : []),
 ];
 
@@ -88,6 +89,10 @@ export function org(origin) {
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: sv.eyebrow, description: sv.summary, url: origin + sv.href },
         })),
+        ...(SHOW_QUANTUM ? [{
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", "@id": origin + "/quantum-ready/#service", name: "Quantum-ready check: move to post-quantum encryption", url: origin + "/quantum-ready/" },
+        }] : []),
         ...(SHOW_GP ? [{
           "@type": "Offer",
           itemOffered: { "@type": "Service", "@id": origin + "/gp-clinics/#service", name: "Rule 21 and fax-free packages for GP clinics", url: origin + "/gp-clinics/" },
@@ -95,6 +100,6 @@ export function org(origin) {
       ],
     },
     sameAs: [SITE.linkedin],
-    ...(SITE.bookingUrl ? { potentialAction: { "@type": "ReserveAction", name: "Book a free 30-minute automation check", target: { "@type": "EntryPoint", urlTemplate: SITE.bookingUrl, actionPlatform: ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"] } } } : {}),
+    ...(SITE.bookingUrl ? { potentialAction: { "@type": "ReserveAction", name: "Book a free 20-minute automation check", target: { "@type": "EntryPoint", urlTemplate: SITE.bookingUrl, actionPlatform: ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"] } } } : {}),
   };
 }

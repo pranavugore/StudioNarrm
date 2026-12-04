@@ -569,3 +569,33 @@ form.quiz { background: none; border: 0; padding: 0; display: block; }
   .pairs li > span { display: none; }
 }
 .hero h1 .line { font-size: clamp(2.4rem, 5.2vw, 4.4rem); }
+
+/* Quantum-ready check: tone, home feature band and landing-page extras */
+.t-quantum { --tone: var(--c-data); }
+.pq-band { border-bottom: 1px solid var(--line); background: linear-gradient(120deg, color-mix(in srgb, var(--tone) 14%, var(--bg)), color-mix(in srgb, var(--tone) 4%, var(--bg)) 70%); }
+.pq-band .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem 3rem; align-items: center; padding-top: 2.6rem; padding-bottom: 2.6rem; }
+.pq-band .badge { margin-right: 0.5rem; }
+.pq-band .eyebrow { color: var(--tone); }
+.pq-band h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); margin: 0.6rem 0 0.8rem; }
+.pq-band p { color: var(--muted); max-width: 40rem; line-height: 1.55; margin: 0; }
+.pq-band .cta { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.3rem; }
+.pq-band ul { list-style: none; margin: 0; padding: 1.3rem 1.4rem; display: grid; gap: 0.7rem; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--tone); border-radius: var(--r); }
+.pq-band li { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.6rem; align-items: start; font-weight: 600; }
+.pq-band li::before { content: "✓"; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 0.4rem; background: var(--tone); color: var(--bg); font-size: 0.8rem; }
+.pq-band li span { display: block; color: var(--muted); font-weight: 400; font-size: 0.92rem; }
+@media (max-width: 52rem) { .pq-band .wrap { grid-template-columns: 1fr; } }
+.pq .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.pq .split > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1.5rem; }
+.pq .split > div:first-child { border-top: 3px solid var(--tone); }
+.pq .split > div:last-child { border-top: 3px solid var(--line); }
+.pq .split ul { margin: 0.8rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+.pq .split li { color: var(--muted); }
+.pq .steps .out { margin-top: 0.8rem; font-size: 0.74rem; color: var(--tone); text-transform: uppercase; letter-spacing: 0.04em; }
+.pq .offer .src-note { margin-top: 0.8rem; font-size: 0.85rem; }
+.pq .plans.one { grid-template-columns: 1fr 1fr; align-items: start; }
+.pq .plan .btn { margin-top: 1.2rem; align-self: flex-start; }
+.pq .price-side { padding: 0.6rem 0.4rem; }
+.pq .price-side p { color: var(--muted); margin-top: 0.8rem; line-height: 1.55; }
+.pq .result .cta { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.pq .contact a:not(.btn) { color: var(--tone); }
+@media (max-width: 52rem) { .pq .split, .pq .plans.one { grid-template-columns: 1fr; } }

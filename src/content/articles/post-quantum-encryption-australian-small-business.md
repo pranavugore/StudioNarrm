@@ -119,7 +119,7 @@ No one can honestly promise that. The realistic goal is "quantum-ready": you kno
 
 ## Your next step
 
-Start with step 1 this week: list where your business uses encryption and mark the systems that hold long-lived data. If you'd rather have help, [ask Studio Naarm for a quantum-ready check](https://studionaarm.com/#contact) at a fixed price. We'll work through the list with you, update what's in reach, put the questions to your suppliers and leave you with a short plan for the rest.
+Start with step 1 this week: list where your business uses encryption and mark the systems that hold long-lived data. If you'd rather have help, [ask Studio Naarm for a Quantum-ready check](/quantum-ready/) at a fixed price. We'll work through the list with you, update what's in reach, put the questions to your suppliers and leave you with a short plan for the rest.
 
 ## Sources
 

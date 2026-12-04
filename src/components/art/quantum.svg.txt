@@ -1,0 +1,46 @@
+<svg viewBox="0 0 520 330" aria-hidden="true" focusable="false">
+            <g>
+              <rect x="20" y="40" width="170" height="220" rx="16" class="s-surface"/>
+              <text x="105" y="70" text-anchor="middle" class="s-text" style="fill:var(--muted)">today</text>
+              <g opacity=".6">
+                <path d="M84 132 V112 C84 90 126 90 126 112 V132" stroke="var(--muted)" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <rect x="70" y="128" width="70" height="56" rx="10" class="s-muted"/>
+                <circle cx="105" cy="150" r="6" fill="var(--bg)"/><rect x="102" y="152" width="6" height="16" rx="3" fill="var(--bg)"/>
+              </g>
+              <text x="105" y="214" text-anchor="middle" class="s-text" style="fill:var(--muted)">RSA · ECC</text>
+              <g opacity=".5">
+                <rect x="44" y="230" width="34" height="14" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+                <rect x="88" y="230" width="34" height="14" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+                <rect x="132" y="230" width="34" height="14" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+              </g>
+            </g>
+            <path class="flowline s-stroke-tone" d="M196 150 H300" stroke-width="2.5" fill="none"/>
+            <path d="M292 142 L304 150 L292 158" class="s-stroke-tone" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="248" y="138" text-anchor="middle" class="s-text" style="fill:var(--muted);font-size:11px">migrate</text>
+            <g>
+              <rect x="306" y="20" width="194" height="260" rx="16" class="s-surface"/>
+              <text x="403" y="50" text-anchor="middle" class="s-text">quantum-ready</text>
+              <g>
+                <path d="M350 118 V100 C350 80 384 80 384 100 V118" stroke="var(--muted)" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <rect x="338" y="114" width="58" height="48" rx="9" class="s-muted"/>
+                <circle cx="367" cy="132" r="5" fill="var(--bg)"/><rect x="364.5" y="134" width="5" height="14" rx="2.5" fill="var(--bg)"/>
+              </g>
+              <text x="403" y="142" text-anchor="middle" class="s-text" style="font-size:16px">+</text>
+              <g>
+                <path d="M422 118 V100 C422 80 456 80 456 100 V118" class="s-stroke-tone" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <rect x="410" y="114" width="58" height="48" rx="9" class="s-tone"/>
+                <circle cx="439" cy="132" r="5" fill="var(--bg)"/><rect x="436.5" y="134" width="5" height="14" rx="2.5" fill="var(--bg)"/>
+              </g>
+              <text x="367" y="182" text-anchor="middle" class="s-text" style="fill:var(--muted);font-size:11px">classical</text>
+              <text x="439" y="182" text-anchor="middle" class="s-text" style="font-size:11px">post-quantum</text>
+              <rect x="326" y="202" width="154" height="26" rx="10" class="s-tone-soft"/>
+              <text x="403" y="219" text-anchor="middle" class="s-text" style="font-size:11px">hybrid key exchange</text>
+              <g>
+                <rect x="326" y="240" width="20" height="20" rx="5" class="s-tone"/><path d="M330.5 250 L334.5 254 L341.5 245" stroke="var(--bg)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="354" y="247" width="56" height="7" rx="3.5" class="s-muted" opacity=".5"/>
+                <rect x="418" y="240" width="20" height="20" rx="5" class="s-tone"/><path d="M422.5 250 L426.5 254 L433.5 245" stroke="var(--bg)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="446" y="247" width="34" height="7" rx="3.5" class="s-muted" opacity=".5"/>
+              </g>
+            </g>
+            <text x="260" y="312" text-anchor="middle" class="s-text" style="fill:var(--muted)">locate · assess · triage · implement · communicate</text>
+          </svg>

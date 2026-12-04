@@ -7,7 +7,8 @@ import { CHECK, FROM_PRICE, AUTO_PLANS, FOUNDING } from "../data/automation.js";
 import { originOf, website, org, person, ld } from "../lib/schema.js";
 import { numberWord, capitalise, isoDateTime, money } from "../lib/format.js";
 import { FAQ, faqJsonLd } from "../data/faq.js";
-import { SHOW_GP } from "../data/flags.js";
+import { SHOW_GP, SHOW_QUANTUM } from "../data/flags.js";
+import { PQ } from "../data/quantum.js";
 const origin = originOf(Astro.site);
 const NUM = capitalise(numberWord(SERVICES.length));
 const title = "Business Automation for Small Businesses in Melbourne | Studio Naarm";
@@ -76,6 +77,22 @@ const MARQUEE = ["Xero", "MYOB", "HubSpot", "Pipedrive", "Google Workspace", "Mi
         </figure>
       </div>
     </section>
+
+    {SHOW_QUANTUM && <section class="pq-band t-quantum" id="quantum-ready" aria-labelledby="pq-band-h">
+      <div class="wrap">
+        <div>
+          <span class="badge">New</span><span class="eyebrow">Post-quantum encryption</span>
+          <h2 id="pq-band-h">Get your business quantum-ready.</h2>
+          <p>US security agencies have urged organisations to start moving to post-quantum encryption, and eight of the biggest tech companies backed the call. Nothing you use is broken today, but data copied now can be unlocked later. Our {PQ.name} finds where your encryption is, updates what's in reach and plans the rest. Fixed price.</p>
+          <div class="cta"><a class="btn tone" href={PQ.href}>See the {PQ.name}</a><a class="btn ghost" href={PQ.articleHref}>Read the guide</a></div>
+        </div>
+        <ul aria-label={"What the " + PQ.name + " covers"}>
+          <li><div>Encryption inventory<span>Website, email, cloud apps, remote access, devices, backups</span></div></li>
+          <li><div>Fixes in reach, done<span>Website, domain and CDN moved to post-quantum key exchange where offered</span></div></li>
+          <li><div>A plan for the rest<span>Supplier questions sent, update work quoted, plain English</span></div></li>
+        </ul>
+      </div>
+    </section>}
 
     {SHOW_GP && <aside class="gp-banner" aria-label="For GP clinics">
       <div class="wrap">
@@ -183,7 +200,7 @@ const MARQUEE = ["Xero", "MYOB", "HubSpot", "Pipedrive", "Google Workspace", "Mi
           </div>
         </div>
         <ol class="steps four">
-          <li class="reveal"><span class="n">01</span><h3>Tell us what's eating your week</h3><p>A free 30-minute check. We point out the jobs most worth fixing.</p></li>
+          <li class="reveal"><span class="n">01</span><h3>Tell us what's eating your week</h3><p>A free 20-minute check. We point out the jobs most worth fixing.</p></li>
           <li class="reveal"><span class="n">02</span><h3>We pick the one worth fixing first</h3><p>And give you a fixed price in writing before anything starts.</p></li>
           <li class="reveal"><span class="n">03</span><h3>We build it, you keep working</h3><p>Most first automations are live in about two weeks.</p></li>
           <li class="reveal"><span class="n">04</span><h3>It runs, and we keep an eye on it</h3><p>Alerts, fixes and small changes on the Care plan.</p></li>
@@ -233,6 +250,7 @@ const MARQUEE = ["Xero", "MYOB", "HubSpot", "Pipedrive", "Google Workspace", "Mi
             <label><input type="checkbox" name="need" value="Missing calls or enquiries"> Missing calls or enquiries</label>
             <label><input type="checkbox" name="need" value="Not found online or by AI"> Not found online or by AI</label>
             <label><input type="checkbox" name="need" value="Security or IT worries"> Security or IT worries</label>
+            {SHOW_QUANTUM && <label><input type="checkbox" name="need" value="Quantum-ready check"> Post-quantum encryption</label>}
             <label><input type="checkbox" name="need" value="Software that doesn't fit"> Software that doesn't fit</label>
             <label><input type="checkbox" name="need" value="Something else"> Something else</label>
             {SHOW_GP && <label><input type="checkbox" name="need" value="Rule 21 / GP clinic" id="f-gp"> Rule 21 / GP clinic</label>}

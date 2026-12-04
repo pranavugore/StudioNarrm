@@ -57,7 +57,7 @@ Prices for the automation offer live only in `src/data/automation.js`.
 ### Setting up the Google Calendar booking page
 
 1. Open calendar.google.com, click **Create → Appointment schedule**.
-2. Title: **Free 30-minute automation check**. Appointment duration: **30 minutes**.
+2. Title: **Free 20-minute automation check**. Appointment duration: **20 minutes**.
 3. **General availability:** Weekly repeating, 9:00 am to 8:00 pm on the days you want. Check the time zone at the top says Melbourne (AEDT).
 4. **Adjusted availability:** add the dates you are away (for example 25 to 29 November 2026) and mark each one **Unavailable**.
 5. **Scheduling window:** 1 to 60 days in advance, minimum notice 12 hours. **Booked appointment settings:** 15-minute buffer, maximum 4 bookings a day.
@@ -74,17 +74,27 @@ The site pushes these events to the GTM data layer (only when `SITE.gtmId` is se
 
 | Event | When |
 |---|---|
-| `generate_lead` | The home contact form is sent (`form_name`, `lead_needs`) |
+| `generate_lead` | The home contact form (`form_name: home_contact`) or the /quantum-ready/ form (`form_name: quantum_ready`) is sent (`form_name`, `lead_needs`) |
+| `book_call_click` | Any link to the booking page (`SITE.bookingUrl`) is clicked, on any page (`link_text`, `page_section`, `page_path`) |
+| `quantum_check_complete` | Someone finishes the /quantum-ready/ self-check (`check_score`, `check_total`) |
 | `contact_email_click` | Any email link is clicked, such as "Email us" or "Book the free check" (`link_text`, `page_section`) |
 | `contact_phone_click` | Any phone link is clicked (once a number is on the site) |
 | `offer_pdf_download` | The GP offer PDF is downloaded (`file_name`) |
 
 To send them to GA4, in Google Tag Manager:
 
-1. **Triggers → New → Custom Event**, event name `generate_lead`. Repeat for the other three event names.
-2. **Tags → New → Google Analytics: GA4 Event**, measurement ID G-57Z56JQJXX, event name `{{Event}}`, firing on all four triggers. To keep the details, add event parameters (`form_name`, `lead_needs`, `link_text`, `page_section`, `file_name`) from Data Layer Variables of the same names.
+1. **Triggers → New → Custom Event**, event name `generate_lead`. Repeat for the other event names.
+2. **Tags → New → Google Analytics: GA4 Event**, measurement ID G-57Z56JQJXX, event name `{{Event}}`, firing on all of those triggers. To keep the details, add event parameters (`form_name`, `lead_needs`, `link_text`, `page_section`, `page_path`, `file_name`, `check_score`) from Data Layer Variables of the same names.
 3. **Preview** on studionaarm.com, click an email link and check the event fires, then **Submit**.
-4. In **GA4 → Admin → Events**, once the events show up (up to 24 hours), mark `generate_lead`, `contact_email_click` and `contact_phone_click` as **key events**.
+4. In **GA4 → Admin → Events**, once the events show up (up to 24 hours), mark `generate_lead`, `book_call_click`, `contact_email_click` and `contact_phone_click` as **key events**. For Google Ads, import `generate_lead` and `book_call_click` as conversions.
+
+## Quantum-ready check (/quantum-ready/)
+
+The landing page for paid ads on moving to post-quantum encryption. All copy is in `src/data/quantum.js`; `SHOW_QUANTUM` in `src/data/flags.js` hides the page, home band, menu/footer links, form option, FAQ answer, llms.txt lines and structured data.
+
+**Price placeholder:** `PQ.price` is `null`, so every place says "fixed price, agreed on the free call" with no number. Set `price` (ex GST, e.g. `1900`) and optionally `founding` to show them on the page, in JSON-LD and llms.txt.
+
+Wording rules (match the ads): "quantum-ready", "move to post-quantum encryption"; never "quantum-proof", "mandatory" or deadlines.
 
 ## How it deploys today
 

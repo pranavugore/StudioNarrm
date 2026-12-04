@@ -1,7 +1,8 @@
 import { SERVICES } from "../data/services.js";
 import { SITE } from "../data/site.js";
 import { PILLARS } from "../data/problems.js";
-import { SHOW_GP } from "../data/flags.js";
+import { SHOW_GP, SHOW_QUANTUM } from "../data/flags.js";
+import { PQ, pqPrice } from "../data/quantum.js";
 import { GP, PACKAGES, CARE_PLAN, FOUNDING } from "../data/gp.js";
 import { priceLine, CHECK } from "../data/automation.js";
 import { originOf } from "../lib/schema.js";
@@ -30,7 +31,8 @@ Last updated: ${SITE.updated}. Every page below is linked as Markdown; drop "ind
 - Small and medium businesses in Melbourne, Victoria and across Australia that want to stop doing repetitive admin by hand: workflow automation with n8n and AI agents that connects the tools they already use (Xero, MYOB, HubSpot, Google Workspace, Microsoft 365, Shopify and more), at a fixed price agreed before work starts. Prices: ${CHECK.name} first, then ${priceLine()}. Details: [Automation](${md("/automation/")}).
 - Teams and non-profits that want to see their numbers clearly.
 - Larger organisations that need solution architecture and design for integration, data and automation.
-${SHOW_GP ? `- General practices in Victoria, especially regional and rural clinics: putting the My Health Record Security and Access Policy (Rule 21) in place, and replacing fax and email referrals with secure messaging inside their existing practice software. ${gpPrices} Details: [GP clinics](${md(GP.href)}).
+${SHOW_QUANTUM ? `- Small and medium businesses that want to start moving to post-quantum (quantum-safe) encryption, especially those holding data that must stay private for years (health practices, accountants, lawyers, conveyancers, suppliers to government): the ${PQ.name} lists where the business uses encryption, triages data by how long it must stay private, switches on post-quantum key exchange for the website, domain and CDN where available, sends the Australian Signals Directorate's post-quantum questions to suppliers and leaves a written plan; larger update work (VPN, custom apps, automations, device replacements) is quoted separately. Price: ${pqPrice()}. "Quantum-ready", never "quantum-proof". Details: [${PQ.name}](${md(PQ.href)}).
+` : ""}${SHOW_GP ? `- General practices in Victoria, especially regional and rural clinics: putting the My Health Record Security and Access Policy (Rule 21) in place, and replacing fax and email referrals with secure messaging inside their existing practice software. ${gpPrices} Details: [GP clinics](${md(GP.href)}).
 ` : ""}
 Based in Melbourne, Victoria, Australia. Works across Australia, remotely or in person.
 
@@ -53,7 +55,8 @@ ${services}
 ## Pages
 - [Home](${md("/")}): overview, services, approach, FAQ, contact
 - [Work](${md("/work/")}): case studies in AI agents, n8n data pipelines, analytics, banking integration and migration, RPA and telecom fulfilment
-${SHOW_GP ? `- [GP clinics](${md(GP.href)}): Rule 21 and fax-free packages for GP clinics, prices, funding, Rule 21 self-check, FAQ
+${SHOW_QUANTUM ? `- [${PQ.name}](${md(PQ.href)}): moving a small business to post-quantum encryption: why now, what the check includes, what we update vs. what suppliers update, five steps based on ASD guidance, self-check, FAQ
+` : ""}${SHOW_GP ? `- [GP clinics](${md(GP.href)}): Rule 21 and fax-free packages for GP clinics, prices, funding, Rule 21 self-check, FAQ
 - [Rule 21 guide](${md(GP.guideHref)}): plain-English guide to the My Health Record Security and Access Policy for small practices, with official sources
 ` : ""}- [About](${md("/about/")}): career timeline, certifications, education
 ${articles.length ? `- [Articles](${md(ARTICLES_HREF)}): practical articles on data, automation and AI agents
