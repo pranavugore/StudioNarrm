@@ -10,7 +10,7 @@ export const PQ = {
   name: "Quantum-ready check",
   articleHref: "/articles/post-quantum-encryption-australian-small-business/",
   // The free first call. Uses the same booking page as every other "book" button (SITE.bookingUrl).
-  // Call length shown on the page. The booking link (SITE.bookingUrl) is shared with the 30-minute automation check.
+  // Call length shown on the page. The booking link (SITE.bookingUrl) is the same 20-minute booking page as the automation check.
   call: "Book a free 20-minute call",
   checkSubject: "Quantum-ready check",
   reviewed: "2026-12-04",

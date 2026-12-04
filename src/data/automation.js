@@ -4,10 +4,10 @@ import { money, numberWord } from "../lib/format.js";
 
 // The free first call. Every "book" button on the site points at SITE.bookingUrl (see site.js).
 export const CHECK = {
-  name: "Free 30-minute automation check",
+  name: "Free 20-minute automation check",
   short: "Book a free automation check",
-  minutes: 30,
-  text: "A 30-minute video call. Show us how the week runs and we'll point out the three jobs most worth automating, what each would take, and a fixed price. No obligation.",
+  minutes: 20,
+  text: "A 20-minute video call. Show us how the week runs and we'll point out the three jobs most worth automating, what each would take, and a fixed price. No obligation.",
 };
 
 export const AUTO_PLANS = [

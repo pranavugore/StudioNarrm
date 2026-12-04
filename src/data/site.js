@@ -100,6 +100,6 @@ export function org(origin) {
       ],
     },
     sameAs: [SITE.linkedin],
-    ...(SITE.bookingUrl ? { potentialAction: { "@type": "ReserveAction", name: "Book a free 30-minute automation check", target: { "@type": "EntryPoint", urlTemplate: SITE.bookingUrl, actionPlatform: ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"] } } } : {}),
+    ...(SITE.bookingUrl ? { potentialAction: { "@type": "ReserveAction", name: "Book a free 20-minute automation check", target: { "@type": "EntryPoint", urlTemplate: SITE.bookingUrl, actionPlatform: ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"] } } } : {}),
   };
 }

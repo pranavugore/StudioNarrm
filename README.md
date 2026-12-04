@@ -57,7 +57,7 @@ Prices for the automation offer live only in `src/data/automation.js`.
 ### Setting up the Google Calendar booking page
 
 1. Open calendar.google.com, click **Create → Appointment schedule**.
-2. Title: **Free 30-minute automation check**. Appointment duration: **30 minutes**.
+2. Title: **Free 20-minute automation check**. Appointment duration: **20 minutes**.
 3. **General availability:** Weekly repeating, 9:00 am to 8:00 pm on the days you want. Check the time zone at the top says Melbourne (AEDT).
 4. **Adjusted availability:** add the dates you are away (for example 25 to 29 November 2026) and mark each one **Unavailable**.
 5. **Scheduling window:** 1 to 60 days in advance, minimum notice 12 hours. **Booked appointment settings:** 15-minute buffer, maximum 4 bookings a day.
