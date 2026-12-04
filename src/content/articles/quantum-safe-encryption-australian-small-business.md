@@ -1,12 +1,12 @@
 ---
-title: "Quantum-safe encryption for Australian small businesses: what to do before 2030"
-description: "US security agencies and eight major tech companies have urged a faster move to post-quantum encryption, and Australia's ASD says to finish by 2030. What that means for a small business, and a five-step plan you can start this month."
+title: "Quantum-safe encryption for Australian small businesses: why to start now"
+description: "The US NSA has told organisations to move to post-quantum encryption immediately, and eight major tech companies have backed the call. Australia's current deadline is 2030, but that may come forward. What it means for a small business, and a five-step plan you can start this month."
 date: 2026-12-04
 tags: ["Cyber security", "Post-quantum cryptography", "Small business"]
 draft: false
 ---
 
-In the first week of December 2026, US security agencies urged organisations to speed up their move to quantum-safe encryption. Eight of the biggest tech companies backed that call in a joint statement. For an Australian small business, the practical answer is calm. Nothing you use today has been broken. Most of the change will come through software updates from your suppliers, and Australia's government has a clear timeline: have a plan by the end of 2026, start by 2028 and finish by 2030. This guide explains what happened, what it means for you, and five steps you can start this month.
+In the first week of December 2026, US security agencies urged organisations to speed up their move to quantum-safe encryption. Eight of the biggest tech companies backed that call in a joint statement. For an Australian small business, the practical answer is: don't panic, but don't wait. Nothing you use today has been broken, and most of the change will come through software updates from your suppliers. Australia's current deadline is the end of 2030, but with the NSA now saying "immediately", treat 2030 as the latest date, not the target. This guide explains what happened, what it means for you, and five steps you can start this month.
 
 ## Contents
 
@@ -25,12 +25,12 @@ In the first week of December 2026, US security agencies urged organisations to 
 Three things landed within a few days of each other.
 
 - **A research finding.** On 1 December, Anthropic published a mathematical result that lowers long-term confidence in some of the new post-quantum encryption standards. Anthropic and independent cryptographers said it poses no practical threat to systems in use today ([iTnews](https://itnews.com.au/news/anthropic-says-mathematical-find-raises-questions-about-some-forms-of-post-quantum-encryption-630775)).
-- **A government call to move faster.** On 2 December, the US National Security Agency (NSA), the Cybersecurity and Infrastructure Security Agency (CISA) and the White House's Office of the National Cyber Director urged organisations to accelerate the move to post-quantum cryptography. They also said recent advances do not present an immediate and widespread threat ([The Hacker News](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html)).
+- **A government call to move now.** On 2 December, the US National Security Agency (NSA) told owners and vendors of US national security systems to accelerate their transition to post-quantum cryptography immediately. In a joint statement with the Cybersecurity and Infrastructure Security Agency (CISA) and the White House's Office of the National Cyber Director, it committed to speeding up the upgrade across government and industry. The agencies also said recent advances do not present an immediate and widespread threat ([The Hacker News](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html)).
 - **Industry backing.** Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle published a joint statement supporting that guidance and urging organisations to adopt the US standards body NIST's post-quantum algorithms as soon as possible ([same source](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html)).
 
 Earlier this year, CISA and its G7 partners had already published a call to action asking organisations to start the transition now rather than wait ([CISA](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4284027)).
 
-So the message is not "panic". It is "the deadline is real, so start planning".
+So the message is not "panic". It is "start now".
 
 ## Why quantum computers matter for encryption
 
@@ -50,6 +50,8 @@ The Australian Signals Directorate (ASD) recommends that organisations stop usin
 | End of 2028 | Transition under way, starting with critical systems and sensitive or long-lived data |
 | End of 2030 | Transition complete |
 
+Treat these as the latest dates, not the targets. ASD published them before this week's announcements, and Australia usually moves in step with its Five Eyes partners. With the NSA now saying "immediately", these dates may well come forward. Starting now costs little and means you won't be scrambling if they do.
+
 ASD's guidance names small and medium businesses among its audiences. Its advice is to scale the plan to the size of your IT, and to lean on reputable software and your vendors rather than building anything yourself.
 
 ## What a small business actually needs to do
@@ -68,7 +70,7 @@ The work that matters is knowing which bucket each of your systems is in.
 2. **Mark the long-lived data.** Which systems hold information that must stay private for ten years or more? Health, legal, financial, identity and staff records go to the top of the list.
 3. **Update what's easy.** Turn on automatic updates, make sure your website supports TLS 1.3 (the current secure-connection standard), and switch on post-quantum options where your host or CDN already offers them.
 4. **Ask your suppliers.** For each important vendor, ask whether they have a post-quantum roadmap and when their product will support it. Write down the answers. (Questions are below.)
-5. **Write a one-page plan.** What gets updated, what gets replaced, who is responsible and by when, lined up with ASD's 2026, 2028 and 2030 milestones. Review it once a year.
+5. **Write a one-page plan.** What gets updated, what gets replaced, who is responsible and by when, aiming well ahead of ASD's 2028 and 2030 milestones. Review it every six months, since the guidance is moving.
 
 None of this is exotic. It's the same good housekeeping as two-step login and tested backups, with a deadline attached.
 
@@ -95,6 +97,10 @@ Every business will get there through updates, but some should act sooner:
 
 ## FAQ
 
+### Should I wait for ASD to update its deadline?
+
+No. The first steps (listing your systems, asking suppliers, switching on what's already available) are cheap and useful whatever the final date is. Businesses that start now will simply be ready sooner.
+
 ### Is my encryption broken right now?
 
 No. The US agencies and independent cryptographers say there's no immediate, widespread threat to the encryption in use today. The concern is data stolen now and decrypted years later, and the time it takes to change systems.
@@ -105,7 +111,7 @@ New encryption methods designed to stay secure even against a large quantum comp
 
 ### Do small businesses in Australia have to do this?
 
-ASD's guidance is a recommendation, not a law, for most private businesses. But it sets the timeline that larger customers, insurers and regulators are likely to follow, and its 2030 date applies to everyone using RSA and ECC.
+ASD's guidance is a recommendation, not a law, for most private businesses. But it sets the timeline that larger customers, insurers and regulators are likely to follow. Its current end date is 2030, and after the NSA's call to move immediately, expect that to tighten rather than relax.
 
 ### Does Microsoft 365, Google Workspace or Xero handle this for me?
 
@@ -121,4 +127,4 @@ For a typical small business, a few days of work spread over a couple of weeks: 
 
 ## Your next step
 
-Start with step 1 this week: list your systems and mark the ones holding long-lived data. If you'd rather have help, [book a free call with Studio Naarm](https://studionaarm.com/#contact). We'll work through the list with you, update what's in reach, put the questions to your suppliers and leave you with a one-page plan that follows ASD's timeline.
+Start with step 1 this week: list your systems and mark the ones holding long-lived data. If you'd rather have help, [book a free call with Studio Naarm](https://studionaarm.com/#contact). We'll work through the list with you, update what's in reach, put the questions to your suppliers and leave you with a one-page plan that gets you ready well before the deadline.
