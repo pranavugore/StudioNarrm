@@ -1,0 +1,245 @@
+---
+// Quantum-ready check: the landing page for moving a small business to post-quantum encryption (paid-ads target).
+// All copy lives in src/data/quantum.js. SHOW_QUANTUM in src/data/flags.js hides it.
+import Base from "../../layouts/Base.astro";
+import ServiceArt from "../../components/ServiceArt.astro";
+import { SITE, bookHref, isExternalBooking } from "../../data/site.js";
+import { PQ, pqPrice, PQ_SOURCES, WHY, DELIVERABLES, SPLIT, PQ_STEPS, PROMISES, WHO_FIRST, PQ_CHECK, PQ_FAQ } from "../../data/quantum.js";
+import { originOf, breadcrumbs, ld } from "../../lib/schema.js";
+import { two, money } from "../../lib/format.js";
+const origin = originOf(Astro.site);
+const url = origin + PQ.href;
+const title = "Quantum-Ready Check: Move to Post-Quantum Encryption | Studio Naarm";
+const description = "Get your business quantum-ready. We find where your encryption is, update what's in reach (website, domain, remote access, custom apps and automations) and plan the rest with your suppliers. Fixed price, for Australian small and medium businesses.";
+const ext = isExternalBooking() ? { target: "_blank", rel: "noopener" } : {};
+const jsonld = [
+  ld({
+    "@type": "Service",
+    "@id": url + "#service",
+    name: PQ.name,
+    alternateName: ["Post-quantum encryption migration", "Quantum-safe encryption migration", "Post-quantum cryptography readiness check"],
+    serviceType: "Post-quantum cryptography readiness and migration",
+    description,
+    url,
+    provider: { "@id": origin + "/#org" },
+    audience: { "@type": "BusinessAudience", name: "Small and medium businesses in Australia, especially health practices, accountants, lawyers, conveyancers and suppliers to government" },
+    areaServed: [{ "@type": "City", name: "Melbourne" }, { "@type": "State", name: "Victoria" }, { "@type": "Country", name: "Australia" }],
+    hasOfferCatalog: { "@type": "OfferCatalog", name: PQ.name, itemListElement: DELIVERABLES.map(([n, d]) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: n, description: d } })) },
+    offers: [
+      { "@type": "Offer", name: "Free 30-minute call", price: 0, priceCurrency: "AUD", ...(SITE.bookingUrl ? { url: SITE.bookingUrl } : {}) },
+      ...(PQ.price ? [{ "@type": "Offer", name: PQ.name, price: PQ.price, priceCurrency: "AUD", url: url + "#price", priceSpecification: { "@type": "UnitPriceSpecification", price: PQ.price, priceCurrency: "AUD", valueAddedTaxIncluded: false } }] : []),
+    ],
+    subjectOf: { "@id": origin + PQ.articleHref },
+  }),
+  ld({
+    "@type": "FAQPage",
+    "@id": url + "#faq",
+    mainEntity: PQ_FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  }),
+  ld(breadcrumbs(origin, [["Home", "/"], [PQ.name, PQ.href]])),
+];
+---
+<Base title={title} description={description} jsonld={jsonld} current="quantum-ready">
+  <main class="svc pq t-quantum">
+    <section class="svc-hero">
+      <div class="wrap">
+        <div class="text">
+          <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> / <span>{PQ.name}</span></nav>
+          <p class="kicker">Post-quantum encryption for Australian small and medium businesses</p>
+          <span class="eyebrow">{PQ.name}</span>
+          <h1 class="caps">Get your business <i>quantum-ready</i></h1>
+          <p class="lead answer">Find where your encryption is, update what's in reach, and plan the rest. Fixed price.</p>
+          <p>Studio Naarm helps small and medium businesses start their move to post-quantum (quantum-safe) encryption. We follow the Australian Signals Directorate's five-step approach, fix what we can during the check, and leave you with a plain-English plan for everything else.</p>
+          <div class="cta"><a class="btn tone" href={bookHref()} {...ext}>{PQ.call}</a><a class="btn ghost" href="#check">Check your readiness in 2 minutes</a></div>
+        </div>
+        <ServiceArt name="quantum" />
+      </div>
+    </section>
+
+    <section class="section" id="why" aria-labelledby="why-h">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Why now</span><h2 id="why-h">The message is not “panic”. It is “start now”.</h2></div>
+          <p>Our <a href={PQ.articleHref}>guide to the post-quantum warnings</a> explains the news in more detail.</p></div>
+        <ul class="offer">
+          {WHY.map(([n, d, src], k) => <li class="reveal"><span class="n mono">{two(k)}</span><h3>{n}</h3><p>{d}</p><p class="src-note">Source: <a href={PQ_SOURCES[src][1]} rel="noopener">{PQ_SOURCES[src][0]}</a></p></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="included" aria-labelledby="inc-h">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">What you get</span><h2 id="inc-h">What the Quantum-ready check includes</h2></div>
+          <p>One fixed-price piece of work. Larger update work it finds is quoted separately, so you decide what happens next.</p></div>
+        <ul class="offer">
+          {DELIVERABLES.map(([n, d], k) => <li class="reveal"><span class="n mono">{two(k)}</span><h3>{n}</h3><p>{d}</p></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="scope" aria-labelledby="scope-h">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Honest scope</span><h2 id="scope-h">What we update, and what your suppliers update</h2></div>
+          <p>Most of a small business's encryption lives in big cloud services that update themselves. We fix the parts you control and chase the rest, so you don't pay to replace what an update will fix.</p></div>
+        <div class="split">
+          <div class="reveal"><h3>We update</h3><ul>{SPLIT.us.map((x) => <li>{x}</li>)}</ul></div>
+          <div class="reveal"><h3>Your suppliers update (we check their plans)</h3><ul>{SPLIT.suppliers.map((x) => <li>{x}</li>)}</ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">How it works</span><h2 id="how-h">Five steps, based on ASD's approach</h2></div>
+          <p>The same five steps the Australian Signals Directorate suggests in its <a href={PQ_SOURCES[2][1]} rel="noopener">post-quantum planning guidance</a>, scaled to a small business. We follow ASD's published approach; we aren't accredited by it.</p></div>
+        <ol class="steps">
+          {PQ_STEPS.map(([h, p, out], k) => <li class="reveal"><span class="n">{two(k)}</span><h3>{h}</h3><p>{p}</p><p class="out mono">{out}</p></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="honest" aria-labelledby="honest-h">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">The honest version</span><h2 id="honest-h">Quantum-ready, not “quantum-proof”</h2></div></div>
+        <ul class="offer four">
+          {PROMISES.map(([n, d]) => <li class="reveal"><h3>{n}</h3><p>{d}</p></li>)}
+        </ul>
+        <p class="src-note">On the December 2026 research: <a href={PQ_SOURCES[4][1]} rel="noopener">{PQ_SOURCES[4][0]}</a>. Anthropic and independent cryptographers said it poses no practical threat to systems in use today.</p>
+      </div>
+    </section>
+
+    <section class="section" id="who" aria-labelledby="who-h">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Who should move first</span><h2 id="who-h">Businesses that hold data for years</h2></div>
+          <p>Everyone will get there. These businesses have the most to gain from starting early.</p></div>
+        <ul class="offer four">
+          {WHO_FIRST.map(([n, d]) => <li class="reveal"><h3>{n}</h3><p>{d}</p></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="price" aria-labelledby="price-h">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Price</span><h2 id="price-h">One fixed price, agreed before we start</h2></div></div>
+        <div class="plans one">
+          <article class="plan main">
+            <h3>{PQ.name}</h3>
+            <p class="price">{PQ.price ? <><b>{money(PQ.price)}</b> <span>+ GST fixed price</span></> : <b>Fixed price</b>}</p>
+            <ul>{DELIVERABLES.map(([n]) => <li>{n}</li>)}</ul>
+            <p class="note">{PQ.price ? "Larger update work is quoted separately." : "We agree the price with you on the free 30-minute call, in writing, before any work starts. Larger update work is quoted separately."}</p>
+            <a class="btn tone" href={bookHref()} {...ext}>{PQ.call}</a>
+          </article>
+          <div class="price-side">
+            <h3>Who you'll work with</h3>
+            <p>Studio Naarm was founded by Pranav Gore, a Melbourne solution architect with two decades of experience building the systems banks and telcos depend on: integration, data and automation, where encryption is part of every connection. You deal with him directly.</p>
+            <p>Already looked after by an IT provider? We work alongside them.</p>
+            {PQ.price && PQ.founding && <p><b>Founding price:</b> the first {PQ.foundingPlaces} businesses get the check for {money(PQ.founding)} + GST.</p>}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section check" id="check" aria-labelledby="check-h">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Self-check</span><h2 id="check-h">How quantum-ready is your business?</h2></div>
+          <p>Eight quick questions. Your answers stay in your browser and nothing is sent anywhere. This is a guide, not a security assessment.</p></div>
+        <form id="pqc" class="quiz">
+          <ol>
+            {PQ_CHECK.map(([q], k) => (
+              <li>
+                <fieldset>
+                  <legend>{q}</legend>
+                  <div class="opts">
+                    <label><input type="radio" name={"q" + k} value="yes" required /> Yes</label>
+                    <label><input type="radio" name={"q" + k} value="no" /> No</label>
+                    <label><input type="radio" name={"q" + k} value="unsure" /> Not sure</label>
+                  </div>
+                </fieldset>
+              </li>
+            ))}
+          </ol>
+          <button class="btn tone" type="submit">See my result</button>
+          <p class="form-note" id="pqc-note" role="status" aria-live="polite"></p>
+        </form>
+        <div class="result" id="pqc-result" hidden>
+          <p class="score"><b id="pqc-score"></b> <span id="pqc-level"></span></p>
+          <h3>Where to start</h3>
+          <ul id="pqc-gaps"></ul>
+          <div class="cta"><a class="btn tone" href={bookHref()} {...ext}>{PQ.call}</a><a class="btn ghost" href="#contact">Send us your result</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div><span class="eyebrow">Questions</span><h2 id="faq-h">Post-quantum questions</h2></div>
+        <div>
+          {PQ_FAQ.map(([q, a], k) => <details open={k === 0}><summary>{q}</summary><p>{a}</p></details>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <div>
+          <h2 id="contact-h">Start your move to post-quantum encryption</h2>
+          <p>Book a free 30-minute call. We'll ask where your data lives and how long it must stay private, and tell you what the check would cover and cost. No obligation.</p>
+          <p><a class="btn" href={bookHref()} {...ext}>{PQ.call}</a></p>
+          <p>Prefer to read first? <a href={PQ.articleHref}>What the new warnings mean for Australian small businesses</a>.</p>
+        </div>
+        <form id="pq-form" data-email={SITE.email} novalidate>
+          <label for="q-name">Your name<input id="q-name" name="name" autocomplete="name" required></label>
+          <label for="q-email">Email<input id="q-email" name="email" type="email" autocomplete="email" required></label>
+          <label for="q-biz">Business and industry<input id="q-biz" name="business" autocomplete="organization" placeholder="Optional"></label>
+          <label for="q-msg">What would you like to protect?<textarea id="q-msg" name="message" required placeholder="For example: client files, patient records, our website and remote access"></textarea></label>
+          <button class="btn" type="submit">Send via email</button>
+          <p class="form-note" id="pq-form-note">This opens your email app with your message filled in.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script is:inline slot="scripts" define:vars={{ fixes: PQ_CHECK.map((c) => c[1]), subject: PQ.checkSubject }}>
+    var dl = (window.dataLayer = window.dataLayer || []);
+    var lastCheck = "";
+
+    // Self-check: runs in the browser only.
+    var quiz = document.getElementById("pqc");
+    quiz.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var note = document.getElementById("pqc-note");
+      var missing = [], gaps = [], yes = 0;
+      fixes.forEach(function (fix, k) {
+        var picked = quiz.querySelector('input[name="q' + k + '"]:checked');
+        if (!picked) missing.push(k + 1);
+        else if (picked.value === "yes") yes++;
+        else gaps.push(fix);
+      });
+      if (missing.length) { note.textContent = "Please answer every question (missing: " + missing.join(", ") + ")."; return; }
+      note.textContent = "";
+      var level = yes >= 7 ? "A strong start. Keep it under review." : yes >= 4 ? "Some groundwork done. A few gaps to close." : "Worth starting soon, calmly.";
+      document.getElementById("pqc-score").textContent = yes + " of " + fixes.length;
+      document.getElementById("pqc-level").textContent = level;
+      var list = document.getElementById("pqc-gaps");
+      list.innerHTML = "";
+      (gaps.length ? gaps : ["No gaps from these questions. A review every six months keeps it that way."]).forEach(function (g) { var li = document.createElement("li"); li.textContent = g; list.appendChild(li); });
+      lastCheck = "Our quantum-ready self-check: " + yes + " of " + fixes.length + (gaps.length ? "\nGaps:\n" + gaps.map(function (g) { return "- " + g; }).join("\n") : "");
+      var msg = document.getElementById("q-msg");
+      if (!msg.value) msg.value = lastCheck + "\n\n";
+      dl.push({ event: "quantum_check_complete", check_score: yes, check_total: fixes.length });
+      var res = document.getElementById("pqc-result");
+      res.hidden = false;
+      res.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+
+    // Contact form opens a prefilled email and records a lead for GA4 / Google Ads.
+    var form = document.getElementById("pq-form");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var note = document.getElementById("pq-form-note");
+      if (!form.checkValidity()) { note.textContent = "Please add your name, a valid email and a short message."; return; }
+      var body = form.message.value + "\n\n" + (form.business.value ? "Business: " + form.business.value + "\n" : "") + "From: " + form.name.value + " <" + form.email.value + ">";
+      dl.push({ event: "generate_lead", form_name: "quantum_ready", lead_needs: "Quantum-ready check" });
+      window.location.href = "mailto:" + form.dataset.email + "?subject=" + encodeURIComponent(subject + ": " + form.name.value) + "&body=" + encodeURIComponent(body);
+      note.textContent = "Your email app should open with the message ready to send. If nothing opens, email us at " + form.dataset.email + ".";
+    });
+  </script>
+</Base>
