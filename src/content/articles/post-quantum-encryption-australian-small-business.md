@@ -1,6 +1,6 @@
 ---
 title: "Post-quantum encryption: what the new warnings mean for Australian small businesses"
-description: "US security agencies have urged organisations to move to post-quantum encryption now, backed by eight major tech companies. Why it matters to a small business (data copied today can be unlocked later) and how to go about it, step by step."
+description: "US security agencies have urged organisations to move to post-quantum encryption now, backed by eight major tech companies. Why it matters to a small business, and how to go about it step by step."
 date: 2026-12-04
 tags: ["Cyber security", "Post-quantum cryptography", "Small business"]
 draft: false
