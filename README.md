@@ -35,7 +35,7 @@ npm run preview   # serves the built dist/ folder
 | `src/components/Logo.astro` | Logo (SN mark + wordmark) as inline SVG; follows light/dark |
 | `public/` | Copied as-is: favicons, share image `og.png`, `logo.png`, D3 files, chart code |
 
-The sitemap (`sitemap-index.xml`) is generated automatically on every build.
+The sitemap (`sitemap-index.xml`, plus a copy at the standard `/sitemap.xml` for checkers that only look there) is generated automatically on every build.
 
 ## Domain move (November 2026)
 

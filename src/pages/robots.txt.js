@@ -24,6 +24,7 @@ export function GET({ site }) {
 Allow: /
 
 ${named}
+Sitemap: ${origin}/sitemap.xml
 Sitemap: ${origin}/sitemap-index.xml
 `, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

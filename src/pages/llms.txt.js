@@ -65,6 +65,6 @@ ${articles.length ? `- [Articles](${md(ARTICLES_HREF)}): practical articles on d
 ${articleLines}` : ""}
 ## Optional
 - [Full site text](${origin}/llms-full.txt): every page above as Markdown in one file
-- [Sitemap](${origin}/sitemap-index.xml)
+- [Sitemap](${origin}/sitemap.xml)
 `, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }
