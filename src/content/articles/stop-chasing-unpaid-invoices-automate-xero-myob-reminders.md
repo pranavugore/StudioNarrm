@@ -76,7 +76,7 @@ Start with the built-in tools if the only gap is follow-up emails. Add a workflo
 
 ## The standard path, step by step
 
-This is the path we build most often. Adjust the systems; keep the shape.
+This is a common, dependable path. Adjust the systems; keep the shape.
 
 ### 1. Decide what "job done" means
 
