@@ -4,6 +4,7 @@ description: "How a small business automation consultant works, how they charge 
 date: 2026-11-30
 tags: ["Automation", "n8n", "Small business", "Hiring guide"]
 updated: 2026-12-22
+checked: 2026-12-22
 image: /articles/og/how-to-hire-a-small-business-automation-consultant.png
 imageAlt: "Title card: How to hire a small business automation consultant. Studio Naarm article by Pranav Gore."
 sources:
@@ -19,7 +20,7 @@ sources:
 draft: false
 ---
 
-If you're re-keying quotes, invoices and CRM updates by hand and have decided to pay someone to fix it, the hard part is choosing well. Pricing is often vague, ownership is rarely discussed, and plenty of proposals are built to keep you paying. This guide covers how a small business automation consultant works, how they charge, what to ask before you sign, and what to walk away from.
+If you're re-keying quotes, invoices and CRM updates by hand and have decided to pay someone to fix it, the hard part is choosing well. Pricing is often vague, ownership is rarely discussed, and plenty of proposals are built to keep you paying. This guide covers how a small business automation consultant works, how they charge, what to ask before you sign, and what to walk away from. It is not a price list or a survey of market rates.
 
 We run an automation studio in Melbourne, so this is written from the provider's side. We'll be candid about how pricing works and describe our own approach as one example, not the only answer.
 
@@ -56,27 +57,14 @@ For a sense of scope, see our page on [small business automation and n8n workflo
 
 Automation consultant cost depends mostly on the pricing model, so understand that first. We can't point to a reliable market-wide average, and we'd distrust any page that quotes one without a source. Treat any figure you see as indicative and get at least two or three quotes for the same defined job.
 
-### Hourly
-
-Hourly suits small, uncertain tasks, but it's open-ended. The risk sits with you: if the consultant underestimates, or the work drifts, the bill grows.
-
-If you go hourly, ask for a written estimate and a cap that needs your approval to exceed. Ask for time reports each week.
-
-### Retainer
-
-A retainer suits ongoing change: new workflows each month, tweaks as your business shifts, or regular monitoring. It's a poor fit for a first build, because you pay before you know whether the relationship works. Start with a project, then move to a retainer if you need continuing work.
-
-### Fixed price per project
-
-A fixed price automation project works when the scope is written down: which process, which systems, what "done" means. Done properly, you know the cost before work starts, and the consultant carries the risk of their own estimate.
-
-Check what's in and out. Ask what happens if you change your mind midway, and how extra requests are priced. Fixed price only protects you if the scope is specific.
+| Model | Suits | Who carries the risk | Limit: do not assume |
+|---|---|---|---|
+| Hourly | Small, uncertain tasks. | You. It's open-ended: if the consultant underestimates, or the work drifts, the bill grows. | Do not assume an estimate is a cap. Ask for a written estimate, a cap that needs your approval to exceed, and time reports each week. |
+| Retainer | Ongoing change: new workflows each month, tweaks as your business shifts, or regular monitoring. | You, at the start: you pay before you know whether the relationship works. | A poor fit for a first build. Start with a project, then move to a retainer if you need continuing work. |
+| Fixed price per project | A written scope: which process, which systems, what "done" means. Done properly, you know the cost before work starts. | The consultant carries the risk of their own estimate. | Fixed price only protects you if the scope is specific. Check what's in and out, what happens if you change your mind midway, and how extra requests are priced. |
+| Software costs (on top of any model) | Platform subscriptions (n8n, Make, Zapier), AI usage and any add-on tools. They are different from the consultant's fee. | Whoever holds the subscription. | Do not assume they are in the fee. Ask for both shown separately, and who pays the software bills. If the subscription is in your name, you see exactly what you're paying. |
 
 Our published starting point is fixed-price projects from $2,400. Whoever quotes you, ask whether the price includes GST.
-
-### Software costs are separate
-
-Platform subscriptions (n8n, Make, Zapier), AI usage and any add-on tools are different from the consultant's fee. Ask for both shown separately, and ask who pays the software bills. If the subscription is in your name, you see exactly what you're paying.
 
 ## The checklist: what to ask before you sign
 
@@ -117,6 +105,8 @@ Copy this into your notes and put it to every consultant you speak to.
 
 Good consultants answer these without fuss. If the answers get slippery, that tells you something.
 
+We have not reviewed other consultants' proposals or contracts for this guide, and the checklist is not legal advice. For contract basics, see business.gov.au's guidance on [hiring contractors](https://business.gov.au/people/contractors/hiring-contractors).
+
 ## Red flags in a proposal
 
 - **No price, or only an hourly rate with no estimate or cap.** You can't compare quotes or budget.
@@ -128,7 +118,7 @@ Good consultants answer these without fuss. If the answers get slippery, that te
 
 ## What a good first project looks like
 
-Pick one painful, repeated, rule-based process. Not your whole operation. One process, finished and working.
+Pick one painful, repeated, rule-based process. Not your whole operation. One process, finished and working. If you're not sure which one, our [five-question test for choosing your first automation](https://studionaarm.com/articles/business-process-automation-which-admin-task-to-automate-first/) scores the usual candidates, so you walk into a consultant's call with a shortlist rather than a wish list.
 
 Here's a hypothetical example (not a client case). A trades business gets enquiries through a website form. Today someone copies the details into the CRM, writes a quote in a spreadsheet, emails it, and later enters the job in the accounting software.
 

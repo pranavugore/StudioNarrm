@@ -4,6 +4,7 @@ description: "A five-question test for choosing your first business process auto
 date: 2026-12-02
 tags: ["Automation", "n8n", "Small business", "AI agents"]
 updated: 2026-12-22
+checked: 2026-12-22
 image: /articles/og/business-process-automation-which-admin-task-to-automate-first.png
 imageAlt: "Title card: Business process automation: which admin task to automate first. Studio Naarm article by Pranav Gore."
 sources:
@@ -22,7 +23,7 @@ sources:
 draft: false
 ---
 
-Most owners who go looking for business process automation find a list of tools, not a way to choose where to start. Picking the wrong first task is what stalls most projects. This guide gives you a five-question test, applies it to the five admin jobs we see most often, and says plainly which ones to leave alone for now.
+Most owners who go looking for business process automation find a list of tools, not a way to choose where to start. Picking the wrong first task is what stalls most projects. This guide gives you a five-question test, applies it to the five admin jobs we see most often, and says plainly which ones to leave alone for now. It is not a review of automation tools, and it does not promise a set saving.
 
 ## Contents
 
@@ -70,7 +71,7 @@ Two notes:
 
 ## The five usual suspects, ranked
 
-These are the five tasks we see most often in small businesses. The ranking is a general guide. Your own scores should override it.
+These are the five tasks we see most often in small businesses. The ranking is a general guide. Your own scores should override it. It comes from the tasks we see most often, not from a survey or measured savings across businesses.
 
 ### 1. Re-keying between CRM, forms and accounting
 
@@ -88,7 +89,7 @@ The pitfall is pricing that lives in someone's head. If the answer to "how do yo
 
 Creating invoices from completed jobs and sending polite reminders at set intervals is well-defined work, and it directly affects cash flow. A wrong invoice costs money and credibility, so keep an approval step at the start.
 
-The pitfall is exceptions: part payments, disputes, special terms. Build the standard path first and let exceptions drop out to a person. It suits any business that bills regularly.
+The pitfall is exceptions: part payments, disputes, special terms. Build the standard path first and let exceptions drop out to a person. It suits any business that bills regularly. If you bill from Xero or MYOB, our guide to [automating invoice reminders](https://studionaarm.com/articles/stop-chasing-unpaid-invoices-automate-xero-myob-reminders/) shows what their built-in reminders already cover, so you can tell whether you need a workflow at all.
 
 ### 4. Scheduled reports and dashboards
 
@@ -113,9 +114,12 @@ Some processes are poor first candidates, however painful they feel.
 
 ## Workflow or AI agent?
 
-Use a plain workflow when the steps and rules are fixed. It is cheaper, faster, easier to test and does exactly the same thing every time. Most admin automation falls into this category, and people reach for AI when they do not need to.
+| Approach | Use it when | Why | Limit: do not assume |
+|---|---|---|---|
+| Plain workflow | The steps and rules are fixed. | It is cheaper, faster, easier to test and does exactly the same thing every time. | It cannot interpret messy input. Do not assume it copes with a changed form or a new supplier layout without an update. |
+| AI agent | The input is messy: emails in different formats, PDFs from different suppliers, free-text forms. | The agent reads and interprets, then hands structured data to the workflow. | Do not assume it is right unsupervised. Keep a person approving anything customer-facing or financial. |
 
-Use an AI agent when the input is messy: emails in different formats, PDFs from different suppliers, free-text forms. The agent reads and interprets, then hands structured data to the workflow.
+Most admin automation falls into the first row, and people reach for AI when they do not need to.
 
 Two rules we hold to:
 

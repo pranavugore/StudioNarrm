@@ -10,8 +10,23 @@ export const GP = {
   pdf: "/gp-clinics/studio-naarm-gp-clinic-offer.pdf",
   checkSubject: "Free Rule 21 check",
   regions: ["Gippsland", "Western Victoria", "the Murray region", "the rest of regional and rural Victoria"],
+  // Rule 21 guide dates. `reviewed` is when the Rule 21 content was last checked against the sources (shown on the page);
+  // `guidePublished` and `guideUpdated` are the first publish and the last real content change (structured data, footer).
   reviewed: "2026-10-27",
+  guidePublished: "2026-10-22",
+  guideUpdated: "2026-12-22",
 };
+
+// Rule 21 guide FAQ: shown on the guide and used as-is for its FAQPage structured data. Answers only repeat what the
+// guide already says; the first sentence answers the question.
+export const GUIDE_FAQ = [
+  ["Who does Rule 21 apply to?", "Every healthcare provider organisation that participates in My Health Record, regardless of size. A two-doctor rural clinic has the same obligation as a large city practice."],
+  ["When did Rule 21 start?", "Rule 21 has applied since 1 October 2026. Since then, every practice that uses My Health Record must have a written Security and Access Policy under Rule 21 of the My Health Records Rules 2026."],
+  ["What must the Security and Access Policy cover?", "It must cover managed user access, staff training and handling data breaches, in a written policy tailored to your practice. That means how accounts are created, changed, suspended and removed, training on My Health Record privacy and security, and how the practice identifies, manages and responds to My Health Record-related data breaches."],
+  ["Is yearly staff training required?", "The policy must cover staff training on My Health Record privacy and security; annual refreshers and keeping training records are recommended."],
+  ["Can we use a downloaded policy template?", "Not as it comes: the policy has to fit how your practice actually works. A template downloaded and filed away won't reflect your staff, your software or your processes, and that is what a check would look at."],
+  ["Is fax part of Rule 21?", "No. Fax isn't part of Rule 21, but primary health networks in Victoria are encouraging practices to use secure messaging instead of fax and email."],
+];
 
 export const SOURCES = [
   ["My Health Records Rules 2026 (Federal Register of Legislation)", "https://www.legislation.gov.au/F2026L00392/asmade/text"],

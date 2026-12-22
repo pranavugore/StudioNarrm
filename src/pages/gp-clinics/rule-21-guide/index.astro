@@ -1,56 +1,87 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import { GP, SOURCES, RULE21, CHECK, FROM_PRICE } from "../../../data/gp.js";
-import { originOf, breadcrumbs, ld } from "../../../lib/schema.js";
+import { GP, SOURCES, RULE21, CHECK, FROM_PRICE, GUIDE_FAQ } from "../../../data/gp.js";
+import { originOf, breadcrumbs, ld, faqPage } from "../../../lib/schema.js";
 import { longDate } from "../../../lib/format.js";
 const origin = originOf(Astro.site);
 const url = origin + GP.guideHref;
 const title = "Rule 21 explained for small GP practices | Studio Naarm";
 const description = "A plain-English guide to Rule 21 of the My Health Records Rules 2026: what the Security and Access Policy must cover, who it applies to, and what a small practice can do this month.";
 const reviewed = longDate(GP.reviewed);
+const updated = longDate(GP.guideUpdated);
 const jsonld = [
   ld({
     "@type": "Article",
+    "@id": url + "#article",
     headline: "Rule 21 explained for small GP practices",
     description,
     url,
-    dateModified: GP.reviewed,
+    mainEntityOfPage: url,
+    datePublished: GP.guidePublished,
+    dateModified: GP.guideUpdated,
+    image: origin + "/og.png",
+    inLanguage: "en-AU",
     author: { "@id": origin + "/#person" },
     publisher: { "@id": origin + "/#org" },
     about: ["My Health Record", "Rule 21", "Security and Access Policy", "General practice"],
     citation: SOURCES.map(([name, u]) => ({ "@type": "CreativeWork", name, url: u })),
   }),
+  ld(faqPage(url + "#faq", GUIDE_FAQ.map(([q, a]) => ({ q, a })))),
   ld(breadcrumbs(origin, [["Home", "/"], ["GP clinics", GP.href], ["Rule 21 guide", GP.guideHref]])),
 ];
 ---
-<Base title={title} description={description} jsonld={jsonld} current="gp-clinics" ogType="article">
+<Base title={title} description={description} jsonld={jsonld} current="gp-clinics" ogType="article" updated={GP.guideUpdated}>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={GP.guidePublished} />
+    <meta property="article:modified_time" content={GP.guideUpdated} />
+  </Fragment>
   <main class="wrap-main t-health">
     <article class="guide">
       <div class="wrap">
         <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={GP.href}>GP clinics</a> / <span>Rule 21 guide</span></nav>
-        <span class="eyebrow">Guide · Reviewed {reviewed}</span>
+        <span class="eyebrow">Guide · Reviewed <time datetime={GP.reviewed}>{reviewed}</time> · Updated <time datetime={GP.guideUpdated}>{updated}</time></span>
         <h1>Rule 21 explained for small GP practices</h1>
         <p class="lead">Since 1 October 2026, every practice that uses My Health Record must have a written Security and Access Policy under Rule 21 of the My Health Records Rules 2026. This guide explains what that means for a small practice and what you can do about it this month.</p>
 
-        <h2>Who it applies to</h2>
+        <nav aria-labelledby="contents-h">
+          <h2 id="contents-h">Contents</h2>
+          <ul>
+            <li><a href="#who-it-applies-to">Who it applies to</a></li>
+            <li><a href="#what-the-policy-needs-to-cover">What the policy needs to cover</a></li>
+            <li><a href="#what-you-can-do-this-month">What you can do this month</a></li>
+            <li><a href="#where-fax-fits-in">Where fax fits in</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+
+        <h2 id="who-it-applies-to">Who it applies to</h2>
         <p>Every healthcare provider organisation that participates in My Health Record, regardless of size. A two-doctor rural clinic has the same obligation as a large city practice. The Australian Digital Health Agency may carry out compliance activities to check that a policy is in place and being followed.</p>
 
-        <h2>What the policy needs to cover</h2>
+        <h2 id="what-the-policy-needs-to-cover">What the policy needs to cover</h2>
         <ul class="plain">
           {RULE21.map(([n, d]) => <li><b>{n}.</b> {d}</li>)}
         </ul>
         <p>The policy has to fit how your practice actually works. A template downloaded and filed away won't reflect your staff, your software or your processes, and that is what a check would look at.</p>
 
-        <h2>What you can do this month</h2>
+        <h2 id="what-you-can-do-this-month">What you can do this month</h2>
         <ol class="plain">
           {CHECK.map(([, fix]) => <li>{fix}</li>)}
         </ol>
         <p>Not sure where you stand? Take the <a href={GP.href + "#check"}>two-minute Rule 21 self-check</a>.</p>
 
-        <h2>Where fax fits in</h2>
+        <h2 id="where-fax-fits-in">Where fax fits in</h2>
         <p>Fax isn't part of Rule 21, but it sits in the same conversation. Faxed referrals and results are hard to track, easy to misdirect and impossible to audit properly. Primary health networks in Victoria are encouraging practices to use secure messaging instead of fax and email. Secure messaging works inside most practice software, so documents arrive straight into the patient's file.</p>
 
-        <h2>Sources</h2>
+        <h2 id="faq">FAQ</h2>
+        {GUIDE_FAQ.map(([q, a]) => (
+          <>
+            <h3>{q}</h3>
+            <p>{a}</p>
+          </>
+        ))}
+
+        <h2 id="sources">Sources</h2>
         <ul class="plain">
           {SOURCES.map(([n, u]) => <li><a href={u} rel="noopener">{n}</a></li>)}
         </ul>

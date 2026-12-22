@@ -1,8 +1,8 @@
 ---
 import { render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
-import { originOf, breadcrumbs, ld } from "../../../lib/schema.js";
-import { getArticles, articleHref, isoDate, relatedArticles, ARTICLES_HREF } from "../../../lib/articles.js";
+import { originOf, breadcrumbs, ld, faqPage } from "../../../lib/schema.js";
+import { getArticles, articleHref, isoDate, relatedArticles, faqFromHtml, ARTICLES_HREF } from "../../../lib/articles.js";
 import { longDate } from "../../../lib/format.js";
 import { SITE, AUTHOR } from "../../../data/site.js";
 
@@ -16,12 +16,14 @@ export async function getStaticPaths() {
 }
 
 const { article, newer, older, related } = Astro.props;
-const { title, description, date, updated, tags, image, imageAlt, sources } = article.data;
+const { title, description, date, updated, checked, tags, image, imageAlt, sources } = article.data;
 const { Content } = await render(article);
 const origin = originOf(Astro.site);
 const url = origin + articleHref(article);
 const published = isoDate(date);
 const modified = isoDate(updated || date);
+// FAQPage data comes from the article's own visible "## FAQ" section, never from separate fields.
+const faq = faqFromHtml(article.rendered?.html);
 const jsonld = [
   ld({
     "@type": "BlogPosting",
@@ -40,6 +42,7 @@ const jsonld = [
     isPartOf: { "@id": origin + ARTICLES_HREF + "#webpage" },
     ...(sources.length ? { citation: sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url, publisher: { "@type": "Organization", name: s.publisher } })) } : {}),
   }),
+  ...(faq.length ? [ld(faqPage(url + "#faq", faq))] : []),
   ld(breadcrumbs(origin, [["Home", "/"], ["Articles", ARTICLES_HREF], [title, articleHref(article)]])),
 ];
 ---
@@ -67,8 +70,10 @@ const jsonld = [
           <section class="sources" aria-labelledby="sources-h">
             <h2 id="sources-h">Sources and further reading</h2>
             <ol>{sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.title}</a>, {s.publisher}</li>)}</ol>
+            {checked && <p class="src-note">Sources and tool facts checked <time datetime={isoDate(checked)}>{longDate(isoDate(checked))}</time>.</p>}
           </section>
         )}
+        {checked && sources.length === 0 && <p class="src-note">Sources and tool facts checked <time datetime={isoDate(checked)}>{longDate(isoDate(checked))}</time>.</p>}
         {tags.length > 0 && <ul class="tags article-tags" aria-label="Topics">{tags.map((t) => <li>{t}</li>)}</ul>}
         <aside class="card profile author-box" aria-labelledby="author-h">
           {AUTHOR.photo
