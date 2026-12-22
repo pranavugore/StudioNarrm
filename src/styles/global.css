@@ -439,6 +439,7 @@ form.quiz { background: none; border: 0; padding: 0; display: block; }
 .guide .wrap { max-width: 46rem; padding-top: 3rem; padding-bottom: 5rem; }
 .guide h1 { margin: 0.6rem 0 1.2rem; }
 .guide h2 { margin: 2.4rem 0 0.8rem; font-size: 1.6rem; }
+.guide > .wrap > h3 { margin: 1.6rem 0 0.4rem; font-size: 1.15rem; }
 .guide .plain { padding-left: 1.2rem; display: grid; gap: 0.5rem; }
 .guide a { color: var(--tone); }
 .guide .eyebrow { color: var(--tone); }
@@ -489,6 +490,10 @@ form.quiz { background: none; border: 0; padding: 0; display: block; }
 .prose p, .prose ul, .prose ol, .prose blockquote, .prose pre, .prose img { margin-block: 0 1.1rem; }
 .prose ul, .prose ol { padding-left: 1.2rem; display: grid; gap: 0.4rem; }
 .prose h3 { margin: 1.8rem 0 0.6rem; font-size: 1.25rem; }
+.prose table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: 0.92rem; line-height: 1.5; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--line); }
+.prose th { border-bottom-width: 2px; }
+@media (max-width: 700px) { .prose table { display: block; overflow-x: auto; } .prose th, .prose td { min-width: 11rem; } }
 .prose blockquote { border-left: 3px solid var(--tone); padding-left: 1rem; color: var(--muted); margin-inline: 0; }
 .prose code { font-family: var(--f-mono); font-size: 0.9em; }
 .prose pre { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1rem; overflow-x: auto; }

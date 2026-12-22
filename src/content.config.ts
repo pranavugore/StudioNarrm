@@ -12,6 +12,9 @@ const articles = defineCollection({
     // YYYY-MM-DD
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
+    // YYYY-MM-DD: the day the sources and tool facts were last rechecked. Shown under the article. Only change it
+    // after actually rechecking them.
+    checked: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     // Share image (1200x630) for social cards and search, e.g. /articles/og/<slug>.png (make one with
     // `node scripts/article-og.mjs <slug>`). Falls back to the site image. imageAlt describes it.

@@ -1,15 +1,19 @@
 ---
 title: "My numbers live in ten spreadsheets: how to get one live dashboard"
-description: "How Australian small businesses go from scattered Sheets and Excel files to one live dashboard: start with one question, connect the sources, define the metrics, and stop rebuilding the Friday report by hand."
+description: "Turn scattered Sheets and Excel files into one live dashboard: start with one question, connect your sources, define each metric once and stop rebuilding the Friday report by hand."
 date: 2026-12-15
 tags: ["Dashboards", "Data", "Small business", "Xero", "Reporting"]
 updated: 2026-12-22
+checked: 2026-12-22
 image: /articles/og/my-numbers-live-in-ten-spreadsheets-one-live-dashboard.png
 imageAlt: "Title card: My numbers live in ten spreadsheets: how to get one live dashboard. Studio Naarm article by Pranav Gore."
 sources:
   - title: "About data sources"
-    publisher: "Looker Studio Help (Google)"
-    url: https://support.google.com/looker-studio/answer/6268208
+    publisher: "Data Studio documentation (Google Cloud), formerly Looker Studio"
+    url: https://docs.cloud.google.com/data-studio/about-data-sources
+  - title: "Data Studio: pricing and features"
+    publisher: "Google Cloud"
+    url: https://cloud.google.com/data-studio
   - title: "Data refresh in Power BI"
     publisher: "Microsoft Learn"
     url: https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data
@@ -21,7 +25,7 @@ draft: false
 
 Every question means an afternoon of copying. Sales in one sheet, ad spend in another, bookings in a third, wages somewhere in email. By the time the answer lands, it is already out of date, and next Monday someone will rebuild the same Friday report from scratch.
 
-You do not need a data warehouse or a new "analytics culture". You need one place that updates itself around the questions you actually ask, so the numbers are current when you open them. This guide shows how to get there without boiling the ocean.
+You do not need a data warehouse or a new "analytics culture". You need one place that updates itself around the questions you actually ask, so the numbers are current when you open them. This guide shows how to get there without boiling the ocean. It is not a data-warehouse project plan, and it does not crown one dashboard tool as best for everyone.
 
 ## Contents
 
@@ -142,11 +146,13 @@ You do not need to replace these tools. You need them to feed one view. Connecti
 
 ## Looker Studio, Power BI or a custom app
 
-**Looker Studio** suits many Australian small businesses already in Google Workspace. Fast to share, fine for clear operational views, free for a lot of use cases. Limits show up with complex models, strict governance or very large data.
+| Tool | Suits | Limit: do not assume |
+|---|---|---|
+| **Looker Studio** (Google now calls it Data Studio) | Many Australian small businesses already in Google Workspace. Fast to share, fine for clear operational views. The self-service tier is free ([Google Cloud](https://cloud.google.com/data-studio)), and Google's own connectors cover Sheets, Ads and Analytics ([Data Studio docs](https://docs.cloud.google.com/data-studio/about-data-sources)). | Limits show up with complex models, strict governance or very large data. Connectors built by partners may cost money ([Data Studio docs](https://docs.cloud.google.com/data-studio/about-data-sources)). |
+| **Power BI** | Teams already on Microsoft 365 who want richer modelling and tighter IT control. Strong when finance already lives in that world. | On shared capacity a model gets up to eight scheduled refreshes a day; 48 needs Premium, PPU or Fabric capacity ([Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data)). Do not assume "live" means real time. |
+| **A small custom web app** | When the dashboard is part of how the team works day to day (filters tied to roles, actions next to the numbers, or a look that has to match a product). We build these when the off-the-shelf tools fight the workflow more than they help. | You own the code and its upkeep. Do not assume it is cheaper to run than an off-the-shelf tool. |
 
-**Power BI** suits teams already on Microsoft 365 who want richer modelling and tighter IT control. Strong when finance already lives in that world.
-
-**A small custom web app** suits when the dashboard is part of how the team works day to day (filters tied to roles, actions next to the numbers, or a look that has to match a product). We build these when the off-the-shelf tools fight the workflow more than they help.
+We have not benchmarked these tools against each other on your data; the table is about general fit, not a performance test.
 
 Choose the tool for the people who will open it, not for the most impressive demo. A quiet Looker Studio page that gets used beats a museum of charts.
 

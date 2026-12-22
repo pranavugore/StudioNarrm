@@ -1,9 +1,10 @@
 ---
 title: "New enquiries slip through the cracks: how to automate form-to-CRM follow-up"
-description: "How Australian small businesses stop losing web enquiries: get every form, email and call into the CRM, reply within minutes, and get a nudge if nobody follows up, using HubSpot, Pipedrive or Calendly."
+description: "Get every web form, email and call into your CRM, reply within minutes and get a nudge when follow-up stalls: a guide for Australian small businesses using HubSpot, Pipedrive or Calendly."
 date: 2026-12-21
 tags: ["Automation", "CRM", "HubSpot", "Pipedrive", "Small business", "Enquiries"]
 updated: 2026-12-22
+checked: 2026-12-22
 image: /articles/og/new-enquiries-slip-through-the-cracks-automate-form-to-crm-follow-up.png
 imageAlt: "Title card: New enquiries slip through the cracks: how to automate form-to-CRM follow-up. Studio Naarm article by Pranav Gore."
 sources:
@@ -12,19 +13,22 @@ sources:
     url: https://www.acma.gov.au/avoid-sending-spam
   - title: "Small business"
     publisher: "Office of the Australian Information Commissioner"
-    url: https://www.oaic.gov.au/privacy/privacy-for-organisations/small-business
+    url: https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business
   - title: "Automate form submission actions"
     publisher: "HubSpot Knowledge Base"
     url: https://knowledge.hubspot.com/forms/form-automations
   - title: "Web Forms"
     publisher: "Pipedrive Knowledge Base"
     url: https://support.pipedrive.com/en/article/web-forms
+  - title: "Host n8n"
+    publisher: "n8n Docs"
+    url: https://docs.n8n.io/deploy/host-n8n
 draft: false
 ---
 
 A form lands in one inbox. A call goes in a notebook. A WhatsApp sits on someone's phone. By Monday the person has booked whoever replied first.
 
-The work is ordinary: copy the details, send a polite reply, chase if nobody answers. The leak is timing. New enquiries slip through the cracks when nobody owns the first hour, and the job goes elsewhere. This guide shows how to get every enquiry into your CRM with the details filled in, reply within minutes, and get a nudge if follow-up stalls.
+The work is ordinary: copy the details, send a polite reply, chase if nobody answers. The leak is timing. New enquiries slip through the cracks when nobody owns the first hour, and the job goes elsewhere. This guide shows how to get every enquiry into your CRM with the details filled in, reply within minutes, and get a nudge if follow-up stalls. It is not a guide to choosing a new CRM, and it does not hand customer replies to AI.
 
 ![A small-office desk with an unread enquiry form on a laptop, a phone, and a notebook of names](/articles/enquiry-desk-unanswered.jpg)
 
@@ -75,24 +79,16 @@ If you cannot write those six lines for your business, fix the process on paper 
 
 ## CRM forms vs a workflow
 
-HubSpot, Pipedrive and similar tools already capture forms and send notifications. For many businesses, tightening what you already pay for is the right first move.
+HubSpot, Pipedrive and similar tools already capture forms and send notifications ([HubSpot](https://knowledge.hubspot.com/forms/form-automations), [Pipedrive](https://support.pipedrive.com/en/article/web-forms)). For many businesses, tightening what you already pay for is the right first move.
 
-Built-in CRM tools are enough when:
-
-- Almost every enquiry already arrives through the CRM's own form
-- Someone sees the notification and replies the same day, reliably
-- You do not need to merge website forms, inbox mail and booking links into one record
-- Your first reply is the same template for nearly every lead
-
-A workflow on top (we usually build these in n8n) earns its keep when:
-
-- Forms land in Gmail, Outlook or a website plugin, and someone retypes them
-- Calls, Calendly bookings and form fills should all become the same kind of CRM record
-- You want an acknowledgement in minutes, even when the team is on site
-- You want an internal nudge if nobody has followed up after an agreed window
-- You need to stop the sequence the moment someone replies or books
+| Option | Use it when | Limit: do not assume |
+|---|---|---|
+| Built-in CRM forms and notifications | Almost every enquiry already arrives through the CRM's own form. Someone sees the notification and replies the same day, reliably. You do not need to merge website forms, inbox mail and booking links into one record. Your first reply is the same template for nearly every lead. | What a form can trigger depends on your plan. HubSpot's free tools allow one "send an email" action per form ([HubSpot](https://knowledge.hubspot.com/forms/form-automations)), and Pipedrive Web Forms are part of the paid LeadBooster add-on ([Pipedrive](https://support.pipedrive.com/en/article/web-forms)). Do not assume your plan includes a timed internal nudge. |
+| A workflow on top (we usually build these in n8n) | Forms land in Gmail, Outlook or a website plugin, and someone retypes them. Calls, Calendly bookings and form fills should all become the same kind of CRM record. You want an acknowledgement in minutes, even when the team is on site. You want an internal nudge if nobody has followed up after an agreed window. You need to stop the sequence the moment someone replies or books. | It is one more account to own, monitor and keep credentials for. Do not assume it fixes an unclear owner for new leads: agree that on paper first. |
 
 Start with the CRM's own forms if the only gap is "we forget to look". Add a workflow when the gap is *getting the enquiry in*, *replying in time*, or *noticing silence*.
+
+We have not tested every HubSpot or Pipedrive plan for this guide, so check what your own plan includes before you rely on the built-in option.
 
 ## The standard path, step by step
 
@@ -141,7 +137,7 @@ The tools matter less than the path. A few patterns we see often:
 **Either way:**
 
 - Keep credentials in the automation platform's encrypted store, not in a shared spreadsheet
-- Prefer accounts and workflows you own (n8n can run in your own account or on Australian-hosted servers)
+- Prefer accounts and workflows you own (n8n can run in your own account or on Australian-hosted servers; see the [n8n hosting docs](https://docs.n8n.io/deploy/host-n8n))
 - Test with real form submissions before you let anything email customers unattended
 - Agree who owns a new lead after hours, and on weekends
 

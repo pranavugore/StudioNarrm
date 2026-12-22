@@ -1,14 +1,16 @@
 ---
 title: "Post-quantum encryption: what the new warnings mean for Australian small businesses"
-description: "US security agencies have urged organisations to move to post-quantum encryption now, backed by eight major tech companies. Why it matters to a small business, and how to go about it step by step."
+description: "Find where your business uses encryption, which data must stay private for years and what to update first: five steps for Australian small businesses after new US post-quantum warnings."
 date: 2026-12-04
+updated: 2026-12-22
+checked: 2026-12-22
 tags: ["Cyber security", "Post-quantum cryptography", "Small business"]
 image: /articles/og/post-quantum-encryption-australian-small-business.png
 imageAlt: "Title card: Post-quantum encryption: what the new warnings mean for Australian small businesses. Studio Naarm article by Pranav Gore."
 draft: false
 ---
 
-In early December 2026, US security agencies urged organisations to start moving to post-quantum encryption now, and eight of the biggest tech companies publicly backed the call. For an Australian small business, the reason to act is simple: anything encrypted today can be copied, stored and unlocked later, once the encryption is broken. Nothing you use has been broken yet, and much of the change will arrive through software updates. But knowing where your encryption is, and which data must stay private for years, is work you can start this week.
+In early December 2026, US security agencies urged organisations to start moving to post-quantum encryption now, and eight of the biggest tech companies publicly backed the call. For an Australian small business, the reason to act is simple: anything encrypted today can be copied, stored and unlocked later, once the encryption is broken. Nothing you use has been broken yet, and much of the change will arrive through software updates. But knowing where your encryption is, and which data must stay private for years, is work you can start this week. This is not a technical migration manual, and it does not claim any product is quantum-proof.
 
 ![Diagram: harvest now, decrypt later. Today, encrypted data is copied. For years, it is stored. Later, it is unlocked once the encryption is broken. Below, five steps: locate where encryption is used, assess which data must stay private longest, triage what to fix first, implement updates and replacements, and communicate with staff and suppliers.](/articles/post-quantum-readiness-steps.svg)
 
@@ -44,31 +46,49 @@ The second reason to start now is that change takes time. Finding every place en
 
 ## How to go about it: five steps
 
-The Australian Signals Directorate (ASD) suggests a five-step approach in its [post-quantum planning guidance](https://www.cyber.gov.au/business-government/secure-design/planning-post-quantum-cryptography). Scaled to a small business, it looks like this:
+The Australian Signals Directorate (ASD) suggests a five-step approach in its [post-quantum planning guidance](https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography). Scaled to a small business, it looks like this.
 
-1. **Locate.** List where your business uses encryption: website, email, cloud apps, remote access, Wi-Fi and firewall, backups, payment systems, and any custom software or automations that connect to other services. A spreadsheet is enough.
-2. **Assess.** For each one, note what data passes through it and how long that data must stay private. Mark anything sensitive for five years or more.
-3. **Triage.** Put long-lived sensitive data and systems you can't easily update at the top. Leave the low-risk, auto-updating tools for later.
-4. **Implement.** Turn on automatic updates, make sure your website uses TLS 1.3 (the current secure-connection standard), switch on post-quantum options where your host or CDN offers them, and plan replacements for equipment that no longer gets updates.
-5. **Communicate.** Ask your suppliers about their plans (questions below), tell staff what's changing, and review the list every six months while the guidance keeps moving.
+### Step 1: Locate
+
+List where your business uses encryption: website, email, cloud apps, remote access, Wi-Fi and firewall, backups, payment systems, and any custom software or automations that connect to other services. A spreadsheet is enough.
+
+### Step 2: Assess
+
+For each one, note what data passes through it and how long that data must stay private. Mark anything sensitive for five years or more.
+
+### Step 3: Triage
+
+Put long-lived sensitive data and systems you can't easily update at the top. Leave the low-risk, auto-updating tools for later.
+
+### Step 4: Implement
+
+Turn on automatic updates, make sure your website uses TLS 1.3 (the current secure-connection standard), switch on post-quantum options where your host or CDN offers them, and plan replacements for equipment that no longer gets updates.
+
+### Step 5: Communicate
+
+Ask your suppliers about their plans (questions below), tell staff what's changing, and review the list every six months while the guidance keeps moving.
 
 ## Where encryption hides in a small business
 
-| Where | What to check | Who usually fixes it |
-|---|---|---|
-| Website and SSL certificate | TLS 1.3, post-quantum options at your host or CDN | Your web host or developer |
-| Domain and CDN (e.g. Cloudflare) | Post-quantum key exchange switched on | You or your developer, often one setting |
-| Email (Microsoft 365, Google Workspace) | Supplier's post-quantum roadmap | The supplier, through updates |
-| Cloud apps (Xero, MYOB, CRM, booking) | Supplier's post-quantum roadmap | The supplier, through updates |
-| VPN and remote access | Whether it can be updated or must be replaced | Your IT provider |
-| Routers, firewalls, Wi-Fi | Firmware still supported? | Your IT provider, sometimes replacement |
-| Backups and NAS boxes | Encryption of stored backups, device still supported? | You or your IT provider |
-| Custom apps, APIs and automations | Libraries and connections they use | Whoever built them |
-| Practice, point-of-sale or on-site servers | Vendor support and update path | The vendor, or replacement |
+| Where | What to check | Who usually fixes it | Do not assume |
+|---|---|---|---|
+| Website and SSL certificate | TLS 1.3, post-quantum options at your host or CDN | Your web host or developer | That the padlock alone means post-quantum protection |
+| Domain and CDN (e.g. Cloudflare) | Post-quantum key exchange switched on | You or your developer, often one setting | That it is already on for your plan; check the setting |
+| Email (Microsoft 365, Google Workspace) | Supplier's post-quantum roadmap | The supplier, through updates | That a roadmap date covers your plan or region |
+| Cloud apps (Xero, MYOB, CRM, booking) | Supplier's post-quantum roadmap | The supplier, through updates | That a large supplier has a plan; ask |
+| VPN and remote access | Whether it can be updated or must be replaced | Your IT provider | That an older VPN will get a post-quantum update |
+| Routers, firewalls, Wi-Fi | Firmware still supported? | Your IT provider, sometimes replacement | That a device out of support will ever be updated |
+| Backups and NAS boxes | Encryption of stored backups, device still supported? | You or your IT provider | That old backups get re-encrypted automatically |
+| Custom apps, APIs and automations | Libraries and connections they use | Whoever built them | That the builder is still maintaining them |
+| Practice, point-of-sale or on-site servers | Vendor support and update path | The vendor, or replacement | That support continues past the current version |
+
+We have not tested any supplier's post-quantum support for this article; the table lists what to check, not who is ready.
+
+If automations or custom apps connect your systems, the ownership questions in our guide to [hiring a small business automation consultant](/articles/how-to-hire-a-small-business-automation-consultant/) help you find out who holds the accounts and can update them.
 
 ## Questions to ask your suppliers
 
-ASD publishes a longer list of [post-quantum questions to ask vendors](https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors) and says you don't need to ask every vendor every question. For a small business, these five cover most of it:
+ASD publishes a longer list of [post-quantum questions to ask vendors](https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors) and suggests matching how deep you go to the risk of each product or service. For a small business, these five cover most of it:
 
 - Does your product already support post-quantum cryptography, and if not, when will it?
 - Will we need to change a setting, upgrade, or replace hardware to get it?
@@ -127,6 +147,6 @@ Start with step 1 this week: list where your business uses encryption and mark t
 
 - [NSA urges immediate post-quantum migration](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html), The Hacker News, 3 December 2026
 - [Anthropic says mathematical find raises questions about some forms of post-quantum encryption](https://itnews.com.au/news/anthropic-says-mathematical-find-raises-questions-about-some-forms-of-post-quantum-encryption-630775), iTnews, 1 December 2026
-- [Preparing for the Post-Quantum Era: A Call to Action](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4284027), CISA and G7 Cyber Security Working Group partners
-- [Planning for post-quantum cryptography](https://www.cyber.gov.au/business-government/secure-design/planning-post-quantum-cryptography), Australian Signals Directorate
-- [Post-quantum questions to ask your vendors](https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors), Australian Signals Directorate
+- [Preparing for the Post-Quantum Era: A Call to Action](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4284027), CISA and G7 Cyber Security Working Group partners, 3 September 2026
+- [Planning for post-quantum cryptography](https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography), Australian Signals Directorate, published 6 July 2022, last reviewed 22 September 2025
+- [Post-quantum questions to ask your vendors](https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors), Australian Signals Directorate, published 16 July 2026, last reviewed 5 November 2026

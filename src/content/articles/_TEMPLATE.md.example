@@ -13,6 +13,9 @@ tags: ["Automation"]
 #   - title: "Page title"
 #     publisher: "Who published it"
 #     url: https://example.gov.au/page
+# Day you last rechecked those sources and any tool facts (shown under the article). Only set it after rechecking.
+# checked: 2026-11-10
+# A "## FAQ" section with "### Question" headings becomes FAQPage structured data automatically.
 draft: false
 ---
 

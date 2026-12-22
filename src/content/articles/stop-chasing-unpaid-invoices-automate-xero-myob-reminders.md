@@ -4,27 +4,28 @@ description: "How invoice reminder automation works for Australian small busines
 date: 2026-12-09
 tags: ["Automation", "Xero", "MYOB", "Small business", "Cash flow"]
 updated: 2026-12-22
+checked: 2026-12-22
 image: /articles/og/stop-chasing-unpaid-invoices-automate-xero-myob-reminders.png
 imageAlt: "Title card: Stop chasing unpaid invoices: how to automate Xero and MYOB reminders. Studio Naarm article by Pranav Gore."
 sources:
   - title: "What to do when you haven't been paid"
     publisher: "business.gov.au"
-    url: https://business.gov.au/finance/managing-debt/prevent-unpaid-debt
+    url: https://business.gov.au/finance/financial-trouble/what-to-do-when-you-havent-been-paid
   - title: "Getting paid on time"
     publisher: "Victorian Small Business Commission"
     url: https://www.vsbc.vic.gov.au/guidance/getting-paid-on-time/
-  - title: "Set up invoice reminders"
-    publisher: "Xero Central"
-    url: https://central.xero.com/0/article/Set-up-invoice-reminders
+  - title: "Invoicing software: automated reminders"
+    publisher: "Xero Australia"
+    url: https://www.xero.com/au/accounting-software/send-invoices/
   - title: "Send smart invoice reminders"
     publisher: "MYOB Help"
-    url: https://www.myob.com/au/support/myob-business/sales/online-invoicing/setting-up-invoice-reminders
+    url: https://www.myob.com/au/support/myob-business/sales/online-invoicing/send-smart-invoice-reminders
 draft: false
 ---
 
 Cash sitting in other people's accounts while you rewrite the same reminder email is one of the most common drains on small businesses. The fix is usually simple: when a job is done, the invoice goes out from Xero or MYOB, polite reminders follow on a schedule you set, and the sequence stops the moment payment lands. You only step in for the few that still haven't paid.
 
-This guide walks through how that works in practice, what Xero and MYOB already do for you, where a workflow earns its keep, and what to leave alone.
+This guide walks through how that works in practice, what Xero and MYOB already do for you, where a workflow earns its keep, and what to leave alone. It is not legal or debt-collection advice for disputed or long-overdue debts.
 
 ## Contents
 
@@ -71,24 +72,16 @@ If you cannot write those five lines for your business, fix the process on paper
 
 ## Built-in reminders vs a workflow
 
-Xero and MYOB both have invoice reminders. For many businesses, turning those on is the right first move. Use what you already pay for.
+Xero and MYOB both have invoice reminders ([Xero](https://www.xero.com/au/accounting-software/send-invoices/), [MYOB](https://www.myob.com/au/support/myob-business/sales/online-invoicing/send-smart-invoice-reminders)). For many businesses, turning those on is the right first move. Use what you already pay for.
 
-Built-in reminders are enough when:
-
-- Someone already creates and sends every invoice promptly
-- Your reminder wording and timing are the same for almost every customer
-- You do not need a nudge when a job finishes but nobody has billed yet
-- You are happy managing exceptions inside the accounting software
-
-A workflow on top (we usually build these in n8n) earns its keep when:
-
-- Invoices wait because "create invoice" is a separate chore after the real work
-- Job details live in ServiceM8, a CRM, a form or a sheet, and someone retypes them into Xero or MYOB
-- You want a Slack or email alert when an invoice is ageing, not only another customer email
-- Different customer types need different schedules (for example trade accounts vs one-off jobs)
-- You want a clear hand-off list: "these five still unpaid after reminder three"
+| Option | Use it when | Limit: do not assume |
+|---|---|---|
+| Built-in Xero or MYOB reminders | Someone already creates and sends every invoice promptly. Your reminder wording and timing are the same for almost every customer. You do not need a nudge when a job finishes but nobody has billed yet. You are happy managing exceptions inside the accounting software. | Reminders chase invoices that already exist; they do not create the invoice when a job finishes. Xero sends them before and after the due date at timings you pick ([Xero](https://www.xero.com/au/accounting-software/send-invoices/)). MYOB sends them before, on or after the due date, only to customers you have turned reminders on for ([MYOB](https://www.myob.com/au/support/myob-business/sales/online-invoicing/send-smart-invoice-reminders)). Do not assume they pause for a dispute on their own: turn them off for that customer or invoice. |
+| A workflow on top (we usually build these in n8n) | Invoices wait because "create invoice" is a separate chore after the real work. Job details live in ServiceM8, a CRM, a form or a sheet, and someone retypes them into Xero or MYOB. You want a Slack or email alert when an invoice is ageing, not only another customer email. Different customer types need different schedules (for example trade accounts vs one-off jobs). You want a clear hand-off list: "these five still unpaid after reminder three". | It is one more account to own and monitor. Do not assume it replaces reconciliation: payments without a reference still need a person. |
 
 Start with the built-in tools if the only gap is follow-up emails. Add a workflow when the gap is *getting the invoice out in the first place*, or connecting job systems to accounting.
+
+We have not tested reminders on every Xero or MYOB plan for this guide, so check the reminder settings in your own file before you rely on them.
 
 ## The standard path, step by step
 
@@ -128,9 +121,9 @@ If Xero or MYOB is down, a customer email bounces, or a required field is missin
 
 Both products can send invoices and track payments. The automation question is how much of the *around* work you still do by hand.
 
-**Xero.** Strong option when you already run the business from Xero invoices and bank reconciliation. Use its reminder settings for the standard chase. Use a workflow when jobs finish somewhere else and you need draft invoices created from that system, or when you want internal ageing alerts alongside customer reminders.
+**Xero.** Strong option when you already run the business from Xero invoices and bank reconciliation. Use its reminder settings for the standard chase ([Xero](https://www.xero.com/au/accounting-software/send-invoices/)). Use a workflow when jobs finish somewhere else and you need draft invoices created from that system, or when you want internal ageing alerts alongside customer reminders.
 
-**MYOB.** Same pattern: let MYOB own the invoice and payment state. Automate the create-and-send step from your job or CRM tools, and the internal follow-up list, where MYOB's own reminders are not enough for how you work.
+**MYOB.** Same pattern: let MYOB own the invoice and payment state. Automate the create-and-send step from your job or CRM tools, and the internal follow-up list, where MYOB's own reminders are not enough for how you work. MYOB lets you set reminders per customer and turn them off for a specific customer ([MYOB](https://www.myob.com/au/support/myob-business/sales/online-invoicing/send-smart-invoice-reminders)).
 
 **Either way:**
 

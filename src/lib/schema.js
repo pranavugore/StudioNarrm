@@ -39,3 +39,10 @@ export function breadcrumbs(origin, trail) {
 
 // Adds "@context" to a top-level node.
 export const ld = (node) => ({ "@context": "https://schema.org", ...node });
+
+// FAQPage node from [{ q, a }] pairs. Only pass questions and answers that are visible on the page.
+export const faqPage = (id, items) => ({
+  "@type": "FAQPage",
+  "@id": id,
+  mainEntity: items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+});

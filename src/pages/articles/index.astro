@@ -8,6 +8,8 @@ const articles = await getArticles();
 const title = "Articles on data, automation and AI agents | Studio Naarm";
 const description = "Articles from Studio Naarm, a Melbourne studio: practical notes on data dashboards, workflow automation, AI agents, custom apps and getting a business ready for AI search.";
 const url = origin + ARTICLES_HREF;
+// The list changes whenever an article is published or updated, so its date is the newest article date.
+const newest = articles.map((a) => isoDate(a.data.updated || a.data.date)).sort().at(-1);
 const jsonld = [ld({
   "@type": "CollectionPage",
   "@id": url + "#webpage",
@@ -24,7 +26,7 @@ const jsonld = [ld({
   },
 })];
 ---
-<Base title={title} description={description} jsonld={jsonld} current="articles">
+<Base title={title} description={description} jsonld={jsonld} current="articles" {...(newest ? { updated: newest } : {})}>
   {articles.length === 0 && <meta slot="head" name="robots" content="noindex" />}
   <main class="wrap-main t-articles">
     <section class="page-hero">
