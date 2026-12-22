@@ -3,6 +3,19 @@ title: "How to hire a small business automation consultant"
 description: "How a small business automation consultant works, how they charge (hourly, retainer or fixed price), the questions to ask before you sign, and the red flags to walk away from."
 date: 2026-11-30
 tags: ["Automation", "n8n", "Small business", "Hiring guide"]
+updated: 2026-12-22
+image: /articles/og/how-to-hire-a-small-business-automation-consultant.png
+imageAlt: "Title card: How to hire a small business automation consultant. Studio Naarm article by Pranav Gore."
+sources:
+  - title: "Who owns intellectual property?"
+    publisher: "IP Australia"
+    url: https://www.ipaustralia.gov.au/understanding-ip/who-owns-ip
+  - title: "4 intellectual property considerations for software ownership"
+    publisher: "Business Victoria"
+    url: https://business.vic.gov.au/learning-and-advice/hub/4-intellectual-property-considerations-for-software-ownership
+  - title: "Hiring contractors"
+    publisher: "business.gov.au"
+    url: https://business.gov.au/people/contractors/hiring-contractors
 draft: false
 ---
 

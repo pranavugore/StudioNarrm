@@ -3,6 +3,22 @@ title: "Stop chasing unpaid invoices: how to automate Xero and MYOB reminders"
 description: "How invoice reminder automation works for Australian small businesses on Xero or MYOB: the standard path, what to leave for a person, and how to stop writing awkward chase emails."
 date: 2026-12-09
 tags: ["Automation", "Xero", "MYOB", "Small business", "Cash flow"]
+updated: 2026-12-22
+image: /articles/og/stop-chasing-unpaid-invoices-automate-xero-myob-reminders.png
+imageAlt: "Title card: Stop chasing unpaid invoices: how to automate Xero and MYOB reminders. Studio Naarm article by Pranav Gore."
+sources:
+  - title: "What to do when you haven't been paid"
+    publisher: "business.gov.au"
+    url: https://business.gov.au/finance/managing-debt/prevent-unpaid-debt
+  - title: "Getting paid on time"
+    publisher: "Victorian Small Business Commission"
+    url: https://www.vsbc.vic.gov.au/guidance/getting-paid-on-time/
+  - title: "Set up invoice reminders"
+    publisher: "Xero Central"
+    url: https://central.xero.com/0/article/Set-up-invoice-reminders
+  - title: "Send smart invoice reminders"
+    publisher: "MYOB Help"
+    url: https://www.myob.com/au/support/myob-business/sales/online-invoicing/setting-up-invoice-reminders
 draft: false
 ---
 

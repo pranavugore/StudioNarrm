@@ -5,6 +5,14 @@ description: "One or two sentences that sum up the article. Used in search resul
 date: 2026-11-03
 # updated: 2026-11-10
 tags: ["Automation"]
+# Share image for social cards and search (1200x630). Make one with: node scripts/article-og.mjs <url-slug>
+# image: /articles/og/<url-slug>.png
+# imageAlt: "Title card: Article title. Studio Naarm article by Pranav Gore."
+# Outside sources shown under the article as "Sources and further reading". Only list pages that back up the article.
+# sources:
+#   - title: "Page title"
+#     publisher: "Who published it"
+#     url: https://example.gov.au/page
 draft: false
 ---
 

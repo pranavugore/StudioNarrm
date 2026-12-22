@@ -3,6 +3,22 @@ title: "New enquiries slip through the cracks: how to automate form-to-CRM follo
 description: "How Australian small businesses stop losing web enquiries: get every form, email and call into the CRM, reply within minutes, and get a nudge if nobody follows up, using HubSpot, Pipedrive or Calendly."
 date: 2026-12-21
 tags: ["Automation", "CRM", "HubSpot", "Pipedrive", "Small business", "Enquiries"]
+updated: 2026-12-22
+image: /articles/og/new-enquiries-slip-through-the-cracks-automate-form-to-crm-follow-up.png
+imageAlt: "Title card: New enquiries slip through the cracks: how to automate form-to-CRM follow-up. Studio Naarm article by Pranav Gore."
+sources:
+  - title: "Avoid sending spam"
+    publisher: "Australian Communications and Media Authority"
+    url: https://www.acma.gov.au/avoid-sending-spam
+  - title: "Small business"
+    publisher: "Office of the Australian Information Commissioner"
+    url: https://www.oaic.gov.au/privacy/privacy-for-organisations/small-business
+  - title: "Automate form submission actions"
+    publisher: "HubSpot Knowledge Base"
+    url: https://knowledge.hubspot.com/forms/form-automations
+  - title: "Web Forms"
+    publisher: "Pipedrive Knowledge Base"
+    url: https://support.pipedrive.com/en/article/web-forms
 draft: false
 ---
 
