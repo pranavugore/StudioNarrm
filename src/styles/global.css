@@ -442,6 +442,10 @@ form.quiz { background: none; border: 0; padding: 0; display: block; }
 .guide .plain { padding-left: 1.2rem; display: grid; gap: 0.5rem; }
 .guide a { color: var(--tone); }
 .guide .eyebrow { color: var(--tone); }
+.guide .byline { color: var(--muted); font-size: 0.95rem; margin: 1rem 0 2rem; }
+.author-box { margin-top: 3rem; }
+.guide .author-box h2 { margin: 0 0 0.2rem; font-size: 1.35rem; }
+.author-box .author-label { color: var(--muted); font-size: 0.72rem; margin-bottom: 0.4rem; }
 .guide-cta { margin-top: 3rem; padding: 1.8rem; border-radius: var(--r); background: var(--surface); border-top: 4px solid var(--tone); }
 .guide-cta h2 { margin-top: 0; }
 .guide-cta .btn { color: var(--bg); }

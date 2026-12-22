@@ -4,6 +4,7 @@ import Base from "../../../layouts/Base.astro";
 import { originOf, breadcrumbs, ld } from "../../../lib/schema.js";
 import { getArticles, articleHref, isoDate, ARTICLES_HREF } from "../../../lib/articles.js";
 import { longDate } from "../../../lib/format.js";
+import { SITE, AUTHOR } from "../../../data/site.js";
 
 export async function getStaticPaths() {
   const articles = await getArticles();
@@ -27,7 +28,7 @@ const jsonld = [
     mainEntityOfPage: url,
     datePublished: published,
     dateModified: modified,
-    author: { "@id": origin + "/#person" },
+    author: { "@type": "Person", "@id": origin + "/#person", name: AUTHOR.name, jobTitle: SITE.jobTitle, url: origin + "/about/", sameAs: [AUTHOR.linkedin] },
     publisher: { "@id": origin + "/#org" },
     image: origin + "/og.png",
     inLanguage: "en-AU",
@@ -53,10 +54,23 @@ const jsonld = [
         </span>
         <h1>{title}</h1>
         <p class="lead">{description}</p>
+        <p class="byline">By <a href={AUTHOR.linkedin} rel="author noopener" target="_blank">{AUTHOR.name}</a>, {AUTHOR.role}</p>
         <div class="prose">
           <Content />
         </div>
         {tags.length > 0 && <ul class="tags article-tags" aria-label="Topics">{tags.map((t) => <li>{t}</li>)}</ul>}
+        <aside class="card profile author-box" aria-labelledby="author-h">
+          {AUTHOR.photo
+            ? <img class="profile-photo" src={AUTHOR.photo} alt={`Photo of ${AUTHOR.name}`} width="96" height="96" loading="lazy" />
+            : <span class="profile-photo profile-initials" aria-hidden="true">{AUTHOR.initials}</span>}
+          <div>
+            <p class="mono author-label">About the author</p>
+            <h2 id="author-h">{AUTHOR.name}</h2>
+            <p class="profile-role">{AUTHOR.role}</p>
+            <p>{AUTHOR.bio}</p>
+            <p><a href={AUTHOR.linkedin} rel="author noopener" target="_blank">Connect with {AUTHOR.name.split(" ")[0]} on LinkedIn</a>{" · "}<a href="/about/">About Studio Naarm</a></p>
+          </div>
+        </aside>
         <aside class="guide-cta">
           <h2>Want help with this?</h2>
           <p>Studio Naarm designs and builds data dashboards, automation, AI agents and custom apps. Tell us what you're trying to do and we'll reply with a plan.</p>

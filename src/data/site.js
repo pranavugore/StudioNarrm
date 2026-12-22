@@ -30,6 +30,16 @@ export const SITE = {
   phoneDisplay: "",
 };
 
+// Article byline and "About the author" box (src/pages/articles/[slug]/index.astro).
+// Add `photo: "/people/<file>.jpg"` to show a photo instead of initials.
+export const AUTHOR = {
+  name: SITE.name,
+  role: "Founder, Studio Naarm",
+  initials: "PG",
+  bio: "Pranav is a solution architect with two decades of experience designing and building enterprise systems for banks and telecom carriers. He founded Studio Naarm to bring that experience to small and medium businesses through automation, AI agents, dashboards and custom apps.",
+  linkedin: SITE.linkedin,
+};
+
 // Where a "book" button goes: the booking page when set, otherwise the home contact form.
 export const bookHref = () => SITE.bookingUrl || "/#contact";
 export const isExternalBooking = () => Boolean(SITE.bookingUrl);
