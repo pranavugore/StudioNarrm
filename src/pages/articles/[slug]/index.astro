@@ -32,7 +32,7 @@ const jsonld = [
     mainEntityOfPage: url,
     datePublished: published,
     dateModified: modified,
-    author: { "@type": "Person", "@id": origin + "/#person", name: AUTHOR.name, jobTitle: SITE.jobTitle, url: origin + "/about/", sameAs: [AUTHOR.linkedin] },
+    author: { "@type": "Person", "@id": origin + "/#person", name: AUTHOR.name, jobTitle: SITE.jobTitle, url: origin + "/about/", sameAs: [AUTHOR.linkedin], ...(AUTHOR.photo ? { image: origin + AUTHOR.photo } : {}) },
     publisher: { "@id": origin + "/#org" },
     image: image ? { "@type": "ImageObject", url: new URL(image, origin + "/").href, width: 1200, height: 630, ...(imageAlt ? { caption: imageAlt } : {}) } : origin + "/og.png",
     inLanguage: "en-AU",

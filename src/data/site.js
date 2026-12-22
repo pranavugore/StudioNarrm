@@ -36,6 +36,7 @@ export const AUTHOR = {
   name: SITE.name,
   role: "Founder, Studio Naarm",
   initials: "PG",
+  photo: "/people/pranav-gore.jpg",
   bio: "Pranav is a solution architect with two decades of experience designing and building enterprise systems for banks and telecom carriers. He founded Studio Naarm to bring that experience to small and medium businesses through automation, data analytics, AI agents and custom apps.",
   linkedin: SITE.linkedin,
 };
