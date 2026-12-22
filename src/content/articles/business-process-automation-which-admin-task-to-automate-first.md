@@ -3,6 +3,22 @@ title: "Business process automation: which admin task to automate first"
 description: "A five-question test for choosing your first business process automation, applied to the five admin tasks small businesses most often automate, plus what to leave alone for now."
 date: 2026-12-02
 tags: ["Automation", "n8n", "Small business", "AI agents"]
+updated: 2026-12-22
+image: /articles/og/business-process-automation-which-admin-task-to-automate-first.png
+imageAlt: "Title card: Business process automation: which admin task to automate first. Studio Naarm article by Pranav Gore."
+sources:
+  - title: "Digital tools for business"
+    publisher: "business.gov.au"
+    url: https://business.gov.au/online-and-digital/digital-tools-for-business
+  - title: "Digital record keeping for businesses"
+    publisher: "Australian Taxation Office"
+    url: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business/setting-up-and-managing-records/business-record-keeping-systems/digital-record-keeping
+  - title: "Small business cyber security handbook"
+    publisher: "Australian Signals Directorate (cyber.gov.au)"
+    url: https://www.cyber.gov.au/publication/small-business-cyber-security-handbook
+  - title: "n8n documentation"
+    publisher: "n8n"
+    url: https://docs.n8n.io/
 draft: false
 ---
 

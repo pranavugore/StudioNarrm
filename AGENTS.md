@@ -5,10 +5,11 @@ This is the Astro source for studionaarm.com. Read this before adding or changin
 ## Articles
 
 - Articles are Markdown files in `src/content/articles/<slug>.md`. The file name is the URL: `/articles/<slug>/`.
-- Fields (schema in `src/content.config.ts`): `title`, `description`, `date` (YYYY-MM-DD), optional `updated`, `tags` (list), `draft` (true keeps it off the live site). Copy `src/content/articles/_TEMPLATE.md.example`.
+- Fields (schema in `src/content.config.ts`): `title`, `description`, `date` (YYYY-MM-DD), optional `updated`, `tags` (list), `draft` (true keeps it off the live site), optional `image` + `imageAlt` (1200x630 share image, made with `node scripts/article-og.mjs <slug>`) and `sources` (list of `title`, `publisher`, `url`, shown as "Sources and further reading"). Copy `src/content/articles/_TEMPLATE.md.example`.
 - The articles routes already exist. Reuse them; do not add new routes or directory pages for articles:
   - List / directory page: `src/pages/articles/index.astro` (`/articles/`)
   - Article page: `src/pages/articles/[slug]/index.astro`
+- The article page adds the author byline, About the author box (details in `AUTHOR` in `src/data/site.js`), related reads and previous/next links automatically.
 - To publish, add a Markdown file. The menu link, sitemap, llms.txt and Markdown copies update automatically.
 
 ## Styling

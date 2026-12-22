@@ -6,12 +6,14 @@ import { SITE } from "../data/site.js";
 import { originOf, website, org, person } from "../lib/schema.js";
 import { isoDateTime } from "../lib/format.js";
 
-const { title, description, ogType = "website", jsonld = [], current = "", includeBase = true, updated = SITE.updated } = Astro.props;
+const { title, description, ogType = "website", jsonld = [], current = "", includeBase = true, updated = SITE.updated, image, imageAlt } = Astro.props;
 const origin = originOf(Astro.site);
 // Google Tag Manager loads on every page (standard head script + body noscript fallback).
 const gtmId = SITE.gtmId;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = origin + "/og.png";
+// Pages can pass their own 1200x630 share image (articles do); otherwise the site image.
+const ogImage = image ? new URL(image, origin + "/").href : origin + "/og.png";
+const ogImageAlt = image && imageAlt ? imageAlt : SITE.brand + " (studionaarm.com) logo";
 // The 404 page is served at any missing URL, so it gets noindex and no canonical, Markdown copy or WebPage node.
 const notFound = Astro.url.pathname.startsWith("/404");
 // Every built page except 404 also gets a Markdown copy at <page>/index.md (see integrations/agent-files.mjs).
@@ -38,6 +40,7 @@ else if (includeBase && !notFound) base["@graph"].push({ "@type": "WebPage", "@i
     <meta name="description" content={description} />
     <meta name="author" content={SITE.name} />
     {notFound ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!notFound && <meta name="robots" content="max-image-preview:large, max-snippet:-1" />}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -55,7 +58,8 @@ else if (includeBase && !notFound) base["@graph"].push({ "@type": "WebPage", "@i
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={SITE.brand + " (studionaarm.com) logo"} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content="en_AU" />
     <meta property="og:updated_time" content={updated} />
     <meta name="twitter:card" content="summary_large_image" />

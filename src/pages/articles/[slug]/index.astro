@@ -2,17 +2,21 @@
 import { render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import { originOf, breadcrumbs, ld } from "../../../lib/schema.js";
-import { getArticles, articleHref, isoDate, ARTICLES_HREF } from "../../../lib/articles.js";
+import { getArticles, articleHref, isoDate, relatedArticles, ARTICLES_HREF } from "../../../lib/articles.js";
 import { longDate } from "../../../lib/format.js";
 import { SITE, AUTHOR } from "../../../data/site.js";
 
 export async function getStaticPaths() {
   const articles = await getArticles();
-  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+  // `articles` is newest first, so the newer article sits before this one and the older one after it.
+  return articles.map((article, i) => ({
+    params: { slug: article.id },
+    props: { article, newer: articles[i - 1], older: articles[i + 1], related: relatedArticles(article, articles) },
+  }));
 }
 
-const { article } = Astro.props;
-const { title, description, date, updated, tags } = article.data;
+const { article, newer, older, related } = Astro.props;
+const { title, description, date, updated, tags, image, imageAlt, sources } = article.data;
 const { Content } = await render(article);
 const origin = originOf(Astro.site);
 const url = origin + articleHref(article);
@@ -30,15 +34,16 @@ const jsonld = [
     dateModified: modified,
     author: { "@type": "Person", "@id": origin + "/#person", name: AUTHOR.name, jobTitle: SITE.jobTitle, url: origin + "/about/", sameAs: [AUTHOR.linkedin] },
     publisher: { "@id": origin + "/#org" },
-    image: origin + "/og.png",
+    image: image ? { "@type": "ImageObject", url: new URL(image, origin + "/").href, width: 1200, height: 630, ...(imageAlt ? { caption: imageAlt } : {}) } : origin + "/og.png",
     inLanguage: "en-AU",
     ...(tags.length ? { keywords: tags.join(", ") } : {}),
     isPartOf: { "@id": origin + ARTICLES_HREF + "#webpage" },
+    ...(sources.length ? { citation: sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url, publisher: { "@type": "Organization", name: s.publisher } })) } : {}),
   }),
   ld(breadcrumbs(origin, [["Home", "/"], ["Articles", ARTICLES_HREF], [title, articleHref(article)]])),
 ];
 ---
-<Base title={`${title} | Studio Naarm`} description={description} jsonld={jsonld} current="articles" ogType="article" updated={modified}>
+<Base title={`${title} | Studio Naarm`} description={description} jsonld={jsonld} current="articles" ogType="article" updated={modified} image={image} imageAlt={imageAlt}>
   <Fragment slot="head">
     <meta property="article:published_time" content={published} />
     <meta property="article:modified_time" content={modified} />
@@ -58,6 +63,12 @@ const jsonld = [
         <div class="prose">
           <Content />
         </div>
+        {sources.length > 0 && (
+          <section class="sources" aria-labelledby="sources-h">
+            <h2 id="sources-h">Sources and further reading</h2>
+            <ol>{sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.title}</a>, {s.publisher}</li>)}</ol>
+          </section>
+        )}
         {tags.length > 0 && <ul class="tags article-tags" aria-label="Topics">{tags.map((t) => <li>{t}</li>)}</ul>}
         <aside class="card profile author-box" aria-labelledby="author-h">
           {AUTHOR.photo
@@ -71,6 +82,26 @@ const jsonld = [
             <p><a href={AUTHOR.linkedin} rel="author noopener" target="_blank">Connect with {AUTHOR.name.split(" ")[0]} on LinkedIn</a>{" · "}<a href="/about/">About Studio Naarm</a></p>
           </div>
         </aside>
+        {related.length > 0 && (
+          <nav class="related" aria-labelledby="related-h">
+            <h2 id="related-h">Related reads</h2>
+            <ol class="article-list">
+              {related.map((a) => (
+                <li>
+                  <p class="mono article-meta"><time datetime={isoDate(a.data.date)}>{longDate(isoDate(a.data.date))}</time></p>
+                  <h3><a href={articleHref(a)}>{a.data.title}</a></h3>
+                  <p>{a.data.description}</p>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        {(older || newer) && (
+          <nav class="pager" aria-label="More articles">
+            {older ? <a rel="prev" href={articleHref(older)}><span class="mono">Previous article</span>{older.data.title}</a> : <span />}
+            {newer && <a rel="next" class="next" href={articleHref(newer)}><span class="mono">Next article</span>{newer.data.title}</a>}
+          </nav>
+        )}
         <aside class="guide-cta">
           <h2>Want help with this?</h2>
           <p>Studio Naarm designs and builds data dashboards, automation, AI agents and custom apps. Tell us what you're trying to do and we'll reply with a plan.</p>

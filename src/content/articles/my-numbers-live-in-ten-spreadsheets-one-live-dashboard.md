@@ -3,6 +3,19 @@ title: "My numbers live in ten spreadsheets: how to get one live dashboard"
 description: "How Australian small businesses go from scattered Sheets and Excel files to one live dashboard: start with one question, connect the sources, define the metrics, and stop rebuilding the Friday report by hand."
 date: 2026-12-15
 tags: ["Dashboards", "Data", "Small business", "Xero", "Reporting"]
+updated: 2026-12-22
+image: /articles/og/my-numbers-live-in-ten-spreadsheets-one-live-dashboard.png
+imageAlt: "Title card: My numbers live in ten spreadsheets: how to get one live dashboard. Studio Naarm article by Pranav Gore."
+sources:
+  - title: "About data sources"
+    publisher: "Looker Studio Help (Google)"
+    url: https://support.google.com/looker-studio/answer/6268208
+  - title: "Data refresh in Power BI"
+    publisher: "Microsoft Learn"
+    url: https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data
+  - title: "Digital record keeping for businesses"
+    publisher: "Australian Taxation Office"
+    url: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business/setting-up-and-managing-records/business-record-keeping-systems/digital-record-keeping
 draft: false
 ---
 
